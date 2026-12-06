@@ -2,21 +2,32 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#183b40"><meta name="description" content="Guía móvil de Praga con itinerario, historia, arte, tecnología, comida y transporte.">
-  <title>Praga · Guía de viaje</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#183b40"><meta name="description" content="Guía móvil de Praga con itinerario, 
+  historia, arte, tecnología, comida y transporte.">
+  <title>Praga · Guía de viaje</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" 
+  href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
-  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>Praga <i>guía de viaje</i></span></a><button class="icon-button" id="searchToggle" aria-label="Buscar en la guía" title="Buscar">⌕</button></header>
-  <div class="search-panel" id="searchPanel" hidden><label for="searchInput">Busca un lugar, tema o plato</label><div class="search-row"><input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková"><button id="searchClose" class="text-button">Cerrar</button></div><div id="searchResults" class="search-results" aria-live="polite"></div></div>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">🎄</span><span>Praga 
+    <i>guía de viaje</i></span></a><button class="icon-button" id="searchToggle" aria-label="Buscar en la guía" 
+    title="Buscar">⌕</button></header>
+
+  <div class="search-panel" id="searchPanel" hidden><label for="searchInput">Busca un lugar, tema o plato</label>
+    <div class="search-row"><input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková">
+      <button id="searchClose" class="text-button">Cerrar</button></div><div id="searchResults" class="search-results" 
+      aria-live="polite">
+    </div>
+  </div>
+
   <main id="main">
-    <section class="hero"><img src="assets/img/praga-silueta.png" alt="Ilustración de tejados, torres y puente de Praga"><div class="hero-copy"><span class="eyebrow">21—24 DICIEMBRE 2026</span><h1>Praga,<br>piedra y río</h1><p>Una guía para caminar la historia, mirar el arte y descubrir cómo funciona la ciudad.</p><a class="primary-button" href="itinerario.html">Abrir itinerario <span>↗</span></a></div></section>
-    <div class="quick-facts"><div><span>21—24</span><small>diciembre 2026</small></div><div><span>Hotel</span><small>Prague Star · Praha 1</small></div><div><span>Vuelos</span><small>VY1194 · FR3040</small></div></div>
-    <section class="content-block"><div class="section-heading"><div><span class="eyebrow">EL HILO DE LA CIUDAD</span><h2>Una historia en capas</h2></div></div><p class="lead">El Castillo domina desde la colina; el Moldava une las orillas; los barrios cuentan cómo creció Praga alrededor de ambos.</p><img class="editorial-image" src="assets/img/cronologia.svg" alt="Línea cronológica ilustrada, sin texto, desde el medievo a la Praga moderna"><p class="caption">Castillo medieval · Ciudad Nueva · puente gótico · reloj · puerta tardogótica · Art Nouveau · arquitectura contemporánea.</p></section>
-    <section class="content-block"><div class="section-heading"><div><span class="eyebrow">TU VIAJE, DE UN VISTAZO</span><h2>Cuatro días</h2></div><a class="text-button" href="itinerario.html">Ver todo</a></div><div id="dayPreview" class="preview-grid"></div></section>
+    <section class="hero"><img src="assets/praga.jpg" alt="Ilustración de tejados, torres y puente de Praga"><div class="hero-copy"><h1>Praga</h1><p>Una guía para caminar la historia, mirar el arte y descubrir cómo funciona la ciudad.</p><a class="primary-button" href="itinerario.html">Abrir itinerario <span>↗</span></a></div></section>
+    <div class="quick-facts"><div><span>21—24</span><small>diciembre 2026</small></div><div><span>Hotel</span><small>Prague Star</small></div><div><span>Vuelos</span><small>VY1194 · FR3040</small></div></div>
+    <section class="content-block"><div class="section-heading"><div><h2>Una historia en capas</h2></div></div><p class="lead">El Castillo domina desde la colina; el Moldava une las orillas; los barrios cuentan cómo creció Praga alrededor de ambos.</p><img class="editorial-image" src="assets/castillo.jpg" alt="Castillo de Praga"></section>
+    <section class="content-block"><div class="section-heading"><div><h2>Cuatro días</h2></div><a class="text-button" href="itinerario.html">Ver todo</a></div><div id="dayPreview" class="preview-grid"></div></section>
     <section class="content-block mini-note"><span class="note-icon">✦</span><div><b>Un reto para el viaje</b><p>En cada barrio, elegid un detalle: una fachada, una escala del reloj, una lápida, una estatua y un reflejo del río. Al final tendréis vuestra propia historia visual de Praga.</p></div></section>
-    <div class="last-updated">Plan personal · horarios y servicios festivos: reconfirmar antes de salir.</div>
   </main>
+  
   <nav class="bottom-nav" aria-label="Navegación principal"><a class="nav-item" data-page="inicio" href="index.html"><span>⌂</span><small>Inicio</small></a><a class="nav-item" data-page="itinerario" href="itinerario.html"><span>▦</span><small>Días</small></a><a class="nav-item" data-page="lugares" href="lugares.html"><span>◉</span><small>Lugares</small></a><a class="nav-item" data-page="comida" href="comida.html"><span>♨</span><small>Sabores</small></a><a class="nav-item" data-page="practico" href="practico.html"><span>⌁</span><small>A mano</small></a></nav>
   <script src="app.js"></script>
 </body></html>
