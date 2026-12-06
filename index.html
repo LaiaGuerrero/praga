@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183b40">
+  <meta name="description" content="Agenda móvil para descubrir Praga en pareja: itinerarios, historia, arte, tecnología, comida y mapas.">
+  <title>Praga a dos · Guía de viaje</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Praga a dos, inicio"><span class="brand-mark">P</span><span>Praga <i>a dos</i></span></a>
+    <button class="icon-button" id="searchToggle" aria-label="Buscar en la guía" title="Buscar">⌕</button>
+  </header>
+  <div class="search-panel" id="searchPanel" hidden>
+    <label for="searchInput">Busca un lugar, tema o plato</label>
+    <div class="search-row"><input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková"><button id="searchClose" class="text-button">Cerrar</button></div>
+    <div id="searchResults" class="search-results" aria-live="polite"></div>
+  </div>
+  <main id="main">
+    <section class="view active" id="view-inicio" aria-labelledby="homeTitle">
+      <div class="hero">
+        <img src="assets/img/praga-silueta.png" alt="Ilustración esquemática de tejados, torres y puentes de Praga">
+        <div class="hero-copy"><span class="eyebrow">CUADERNO DIGITAL · DICIEMBRE 2026</span><h1 id="homeTitle">Praga,<br>piedra y río</h1><p>Cuatro días para caminar la historia, mirar el arte y descubrir cómo funciona la ciudad.</p><button class="primary-button" data-go="dias">Abrir itinerario <span>↗</span></button></div>
+      </div>
+      <div class="quick-facts">
+        <div><span>21—24</span><small>diciembre 2026</small></div><div><span>Hotel</span><small>Prague Star · Praha 1</small></div><div><span>2 viajeros</span><small>Barcelona → Praga</small></div>
+      </div>
+      <section class="content-block"><div class="section-heading"><div><span class="eyebrow">EL HILO DE LA CIUDAD</span><h2>Una historia en capas</h2></div></div><p class="lead">El Castillo domina desde la colina; el Moldava une las orillas; los barrios cuentan cómo creció Praga alrededor de ambos.</p><img class="editorial-image" src="assets/img/cronologia.png" alt="Cronología esquemática de monumentos de Praga desde el año 880 hasta 1996"><p class="caption">Esquema orientativo, no a escala. Las fechas marcan hitos, no siempre la finalización de los edificios.</p></section>
+      <section class="content-block"><div class="section-heading"><div><span class="eyebrow">TU VIAJE, DE UN VISTAZO</span><h2>Cuatro días</h2></div><button class="text-button" data-go="dias">Ver todo</button></div><div id="dayPreview" class="preview-grid"></div></section>
+      <section class="content-block mini-note"><span class="note-icon">✦</span><div><b>Un reto para dos</b><p>En cada barrio, elegid un detalle: una fachada, una escala del reloj, una lápida, una estatua y un reflejo del río. Al final tendréis vuestra propia historia visual de Praga.</p></div></section>
+      <div class="last-updated">Plan personal · horarios y servicios festivos: reconfirmar antes de salir.</div>
+    </section>
+
+    <section class="view" id="view-dias" aria-labelledby="daysTitle">
+      <div class="page-heading"><span class="eyebrow">AGENDA CAMINABLE</span><h1 id="daysTitle">Los días</h1><p>Abre cada jornada para ver la ruta, las paradas y los enlaces de mapa.</p></div>
+      <div id="dayTabs" class="day-tabs" role="tablist" aria-label="Elige un día"></div>
+      <div id="dayContent"></div>
+    </section>
+
+    <section class="view" id="view-guia" aria-labelledby="guideTitle">
+      <div class="page-heading"><span class="eyebrow">HISTORIA · ARTE · CURIOSIDAD TÉCNICA</span><h1 id="guideTitle">Guía de lugares</h1><p>Lee el lugar en tres capas. Puedes abrir cada ficha mientras estás allí.</p></div>
+      <div class="filter-chips" id="guideFilters" aria-label="Filtrar lugares"></div>
+      <div class="map-card"><img src="assets/img/mapa-ruta.png" alt="Mapa esquemático de paradas de los cuatro días"><div><b>Orientarse por la ciudad</b><p>El mapa es esquemático: el río, las colinas y los barrios explican por qué cada paseo se siente distinto.</p></div></div>
+      <div id="placeList" class="place-list"></div>
+    </section>
+
+    <section class="view" id="view-sabores" aria-labelledby="foodTitle">
+      <div class="page-heading"><span class="eyebrow">PARA ENTRAR EN CALOR</span><h1 id="foodTitle">Sabores checos</h1><p>Una pequeña lista para pedir sin perderse entre nombres nuevos.</p></div>
+      <div id="foodList" class="food-list"></div>
+      <aside class="callout"><b>Una nota sobre el trdelník</b><p>Lo verás por todas partes, pero se ha popularizado como dulce turístico; no es el dulce tradicional checo de Navidad. Busca también vánočka y galletas navideñas.</p></aside>
+      <aside class="callout winter"><b>El 24 de diciembre</b><p>La cena tradicional suele incluir sopa de pescado y carpa empanada con ensalada de patata. Restaurantes y comercios pueden cerrar temprano: reservad y confirmad horarios.</p></aside>
+    </section>
+
+    <section class="view" id="view-practico" aria-labelledby="practicalTitle">
+      <div class="page-heading"><span class="eyebrow">VUELOS · HOTEL · TRANSPORTE</span><h1 id="practicalTitle">A mano</h1><p>Datos facilitados para el viaje y opciones prácticas para moverse.</p></div>
+      <div class="flight-card"><span class="eyebrow">IDA · LUNES 21 DIC</span><div class="flight-route"><div><small>Barcelona</small><b>VY1194</b></div><span>✈</span><div><small>Praga</small><b>10:20 llegada</b></div></div><p>Vuelo indicado por la viajera. La hora de salida no está anotada aquí; confirmar con la aerolínea.</p></div>
+      <div class="flight-card return"><span class="eyebrow">VUELTA · JUEVES 24 DIC</span><div class="flight-route"><div><small>Praga</small><b>FR3040</b></div><span>✈</span><div><small>Salida prevista</small><b>14:50</b></div></div><p>Destino no especificado. Confirmar terminal, equipaje y hora de presentación recomendada con Ryanair.</p></div>
+      <div class="info-card"><span class="card-icon">⌂</span><div><h2>Hotel Prague Star</h2><p>Ve Smečkách 12, 110 00 Praha 1<br>Entrada a la habitación desde las 14:00. Pregunta si pueden guardar las maletas al llegar.</p><a class="inline-link" href="https://maps.google.com/?q=Hotel+Prague+Star,+Ve+Smeckach+12,+Prague" target="_blank" rel="noreferrer">Abrir hotel en Google Maps ↗</a></div></div>
+      <h2 class="subhead">Aeropuerto → hotel</h2>
+      <div class="transport-steps"><div><span>1</span><p>Desde la terminal, toma el trolebús <b>59</b> hasta Nádraží Veleslavín.</p></div><div><span>2</span><p>Cambia al metro <b>A</b>, dirección Depo Hostivař, y baja en <b>Muzeum</b>.</p></div><div><span>3</span><p>Camina unos 8–10 min hasta Ve Smečkách 12. Calcula 45–60 min en total, según esperas.</p></div></div>
+      <div class="price-grid"><div><small>90 min · app</small><b>46 CZK</b><span>≈ 1,84 €</span></div><div><small>90 min · papel</small><b>50 CZK</b><span>≈ 2,00 €</span></div></div>
+      <p class="fine-print">Equivalencia orientativa con 25 CZK ≈ 1 €. La tarifa es por persona. App PID Lítačka: activa el billete antes de subir. Billete en papel: valídalo al iniciar el viaje. Ambos sirven en trolebús, metro, tranvía y autobús dentro de su validez.</p>
+      <h2 class="subhead">Pases de varios viajes</h2><div class="ticket-list"><div><b>24 horas</b><span>140 CZK app · 150 CZK papel</span><small>≈ 5,60 € / 6,00 €</small></div><div><b>72 horas</b><span>340 CZK app · 350 CZK papel</span><small>≈ 13,60 € / 14,00 €</small></div><div><b>30 minutos</b><span>36 CZK app · 39 CZK papel</span><small>≈ 1,44 € / 1,56 €</small></div></div>
+      <p class="fine-print">Cada viajero necesita su propio billete. Para 3–4 desplazamientos en un mismo día, comparad el precio con el pase de 24 horas. Tarifas consultadas en diciembre de 2026; reconfirmadlas al viajar.</p>
+      <h2 class="subhead">Taxi desde o hacia el aeropuerto</h2><p>El aeropuerto señala Uber Airport como servicio oficial y muestra el precio antes de confirmar. Como referencia, el trayecto al centro ronda <b>800 CZK (unos 32 €)</b>, pero depende de demanda y destino. No aceptes ofertas de conductores que te aborden dentro de la terminal.</p>
+      <div class="button-row"><a class="secondary-button" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&origin=V%C3%A1clav+Havel+Airport+Prague&destination=Hotel+Prague+Star,+Ve+Sme%C4%8Dk%C3%A1ch+12,+Prague&travelmode=transit">Ruta en transporte ↗</a><a class="secondary-button" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&origin=V%C3%A1clav+Havel+Airport+Prague&destination=Hotel+Prague+Star,+Ve+Sme%C4%8Dk%C3%A1ch+12,+Prague&travelmode=driving">Ruta en coche ↗</a></div>
+      <div class="callout"><b>Horarios festivos que conviene recordar</b><p>El Castillo publica horario de invierno de 9:00 a 17:00 para edificios históricos. El Museo Judío suele abrir de 9:00 a 16:30 en invierno y cierra sábados y festivos judíos; el 24/12 publica cierre a las 14:00. La Sinagoga Klausen figura en obras, con reapertura prevista como máximo en 2028. El mercado de Old Town Square se anuncia del 28/11/2026 al 6/1/2027; confirma el horario especial del 24/12.</p></div>
+      <h2 class="subhead">Enlaces útiles</h2><ul class="source-list"><li><a href="https://www.dpp.cz/en/fares/fare-pricelist" target="_blank" rel="noreferrer">Tarifas DPP ↗</a></li><li><a href="https://www.prg.aero/en/public-transport-buses" target="_blank" rel="noreferrer">Autobuses del aeropuerto ↗</a></li><li><a href="https://www.prg.aero/en/unofficial-taxi-services" target="_blank" rel="noreferrer">Taxi y advertencias del aeropuerto ↗</a></li><li><a href="https://www.hrad.cz/en/prague-castle-for-visitors/opening-hours" target="_blank" rel="noreferrer">Horarios del Castillo ↗</a></li><li><a href="https://www.jewishmuseum.cz/en/info/visit/opening-hours/" target="_blank" rel="noreferrer">Horarios del Museo Judío ↗</a></li><li><a href="https://prague.eu/en/christmas-markets" target="_blank" rel="noreferrer">Mercados navideños ↗</a></li></ul>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Navegación principal"><button class="nav-item active" data-view="inicio"><span>⌂</span><small>Inicio</small></button><button class="nav-item" data-view="dias"><span>▦</span><small>Días</small></button><button class="nav-item" data-view="guia"><span>◉</span><small>Guía</small></button><button class="nav-item" data-view="sabores"><span>♨</span><small>Sabores</small></button><button class="nav-item" data-view="practico"><span>⌁</span><small>A mano</small></button></nav>
+  <script src="app.js"></script>
+</body>
+</html>
