@@ -88,5 +88,43 @@ searchToggle.setAttribute('aria-expanded','false');searchToggle.onclick=()=>{sea
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!searchPanel.hidden){closeSearch();searchToggle.focus()}});
 searchInput.addEventListener('input',()=>{const q=searchInput.value.trim().toLocaleLowerCase('es');if(q.length<2){$('#searchResults').innerHTML='';return}const hits=places.filter(p=>`${p.name} ${p.local} ${p.period} ${p.story} ${p.art} ${p.tech}`.toLocaleLowerCase('es').includes(q)).slice(0,8);const mealHits=foods.filter(f=>f.join(' ').toLocaleLowerCase('es').includes(q));$('#searchResults').innerHTML=[...hits.map(p=>`<a class="search-result" href="lugares.html#place-${p.id}" data-search-place><b>${p.name}</b><small>${p.local} · ${days[p.day-1].date}</small></a>`),...mealHits.map(f=>`<a class="search-result" href="comida.html" data-search-food><b>${f[1]}</b><small>Comida y bebida</small></a>`)].join('')||'<p class="empty-state">No encontré ese término. Prueba otro nombre o tema.</p>'});
 const initial=location.hash.replace('#','');if(['inicio','dias','guia','sabores','practico'].includes(initial))showView(initial);
-const currentTemp=$('#currentTemp');if(currentTemp){fetch('https://api.open-meteo.com/v1/forecast?latitude=50.0755&longitude=14.4378&current=temperature_2m&temperature_unit=celsius&timezone=Europe%2FPrague').then(r=>{if(!r.ok)throw new Error('Weather unavailable');return r.json()}).then(data=>{currentTemp.textContent=`${Math.round(data.current.temperature_2m)} °C`}).catch(()=>{currentTemp.textContent='No disponible'})}
+const weatherForecast=$('#weatherForecast');
+if(weatherForecast){
+  const weatherDescription=code=>{
+    if(code===0)return ['☀️','Despejado'];
+    if(code===1)return ['🌤️','Mayormente despejado'];
+    if(code===2)return ['⛅','Parcialmente nublado'];
+    if(code===3)return ['☁️','Nublado'];
+    if([45,48].includes(code))return ['🌫️','Niebla'];
+    if([51,53,55,56,57].includes(code))return ['🌦️','Llovizna'];
+    if([61,63,65,66,67,80,81,82].includes(code))return ['🌧️','Lluvia'];
+    if([71,73,75,77,85,86].includes(code))return ['🌨️','Nieve'];
+    if([95,96,99].includes(code))return ['⛈️','Tormenta'];
+    return ['🌡️','Tiempo'];
+  };
+  let lastWeatherUpdate=0;
+  const refreshWeather=async()=>{
+    try{
+      const response=await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.0755&longitude=14.4378&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=4&temperature_unit=celsius&timezone=Europe%2FPrague',{cache:'no-store'});
+      if(!response.ok)throw new Error('Weather unavailable');
+      const data=await response.json();
+      const dayLabel=(date,index)=>index===0?'HOY':new Intl.DateTimeFormat('es-ES',{weekday:'short',day:'numeric',timeZone:'UTC'}).format(new Date(`${date}T12:00:00Z`)).replace('.','').toUpperCase();
+      weatherForecast.innerHTML=data.daily.time.map((date,index)=>{
+        const code=index===0?data.current.weather_code:data.daily.weather_code[index];
+        const [icon,description]=weatherDescription(code);
+        const low=Math.round(data.daily.temperature_2m_min[index]);
+        const high=Math.round(data.daily.temperature_2m_max[index]);
+        const temperature=index===0?Math.round(data.current.temperature_2m):high;
+        const temperatureLabel=index===0?'Temperatura actual':'Temperatura máxima';
+        return `<div class="weather-day" title="${description}: mínima ${low}°, máxima ${high}°"><small>${dayLabel(date,index)}</small><span class="weather-icon" aria-hidden="true">${icon}</span><b aria-label="${temperatureLabel}: ${temperature} grados">${temperature}°</b><small class="weather-range">${low}° / ${high}°</small></div>`;
+      }).join('');
+      lastWeatherUpdate=Date.now();
+    }catch(error){
+      if(!lastWeatherUpdate)weatherForecast.innerHTML='<p class="weather-loading">Previsión no disponible ahora.</p>';
+    }
+  };
+  refreshWeather();
+  window.setInterval(refreshWeather,30*60*1000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastWeatherUpdate>30*60*1000)refreshWeather()});
+}
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
