@@ -7,3 +7,4 @@
 .nav-item{text-decoration:none}
 .nav-item span{display:grid;place-items:center;min-width:36px;height:29px;padding:0 10px;border-radius:999px;background:transparent}
 .nav-item.active span{background:#e8c77f;color:var(--ink)}
+.stop:before{left:-21px}

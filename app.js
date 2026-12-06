@@ -27,8 +27,12 @@ const places = [
  {id:'dancing',day:3,category:'Arquitectura',name:'Casa Danzante',local:'Tančící dům',period:'1992–1996 · arquitectura contemporánea',story:'Vlado Milunić y Frank Gehry proyectaron el edificio para Nationale-Nederlanden. La imagen popular “Fred y Ginger” contrapone una torre de piedra y otra de vidrio. El solar quedó vacío tras el bombardeo de 1945.',art:'La geometría curva rompe con el tejido histórico vecino y hace que el edificio parezca moverse, aunque la metáfora de baile es una lectura visual.',tech:'No es una escultura maciza: contiene oficinas, núcleo, estructura y sistemas de soporte dentro de una geometría irregular.',look:'Para la foto, incluye en el encuadre el edificio y la ribera; compara sus ventanas con las de los edificios vecinos.',source:'https://prague.eu/en/objevujte/dancing-house-tancici-dum'}
 ];
 const days=[
- {id:1,label:'Día 1',date:'Lun 21 dic',title:'Primer paseo por el centro',intro:'Llegada desde Barcelona, hotel y una primera lectura de la ciudad: de Wenceslao al mercado de la Plaza Vieja.',stops:[
-  {time:'10:20',title:'Llegada a Praga',text:'VY1194 · hora indicada. Al salir, trolebús 59 + metro A hasta Muzeum; pregunta en el hotel si pueden guardar las maletas antes del check-in de las 14:00.'},
+ {id:1,label:'Día 1',date:'Lun 21 dic',title:'Primer paseo por el centro',intro:'Salida desde casa, vuelo a Praga y primera toma de contacto con el centro histórico.',stops:[
+  {time:'05:25',title:'Salida de casa',text:'Salid de casa con tiempo para llegar al aeropuerto de Barcelona a las 6:15.'},
+  {time:'06:15',title:'Llegada al aeropuerto de Barcelona',text:'Aeropuerto Josep Tarradellas Barcelona-El Prat (BCN). Dirigíos a facturación y control de seguridad con las indicaciones de Vueling.'},
+  {time:'Vuelo · VY1194',title:'Barcelona → Praga',text:'Vuelo de Vueling desde Barcelona (BCN) a Praga (PRG). La llegada indicada es a las 10:20, hora local; comprobad en la tarjeta de embarque la hora de salida y la terminal.'},
+  {time:'10:20',title:'Llegada a Praga',text:'Llegada al aeropuerto Václav Havel (PRG). Recoged el equipaje y seguid las indicaciones hacia el transporte público.'},
+  {time:'Traslado al hotel',title:'Aeropuerto → centro',text:'Trolebús 59 hasta Nádraží Veleslavín y metro A hasta Muzeum. Preguntad en el hotel si podéis dejar las maletas antes del check-in de las 14:00.'},
   {time:'14:00',title:'Check-in y pausa',text:'Hotel Prague Star, Ve Smečkách 12. Ajustad el paseo al cansancio y al frío.'},
   {time:'Tarde',title:'Plaza de Wenceslao y Museo Nacional',text:'Subid el bulevar, mirad el remate neorrenacentista del Museo Nacional y la estatua de san Wenceslao.',place:'wenceslas'},
   {time:'Después',title:'Pasaje Lucerna',text:'Entrad a la galería comercial y buscad el caballo invertido de David Černý.',place:'lucerna'},
@@ -66,7 +70,7 @@ const currentNavItem=$(`.nav-item[data-page="${currentNavPage}"]`);
 if(currentNavItem){currentNavItem.classList.add('active');currentNavItem.setAttribute('aria-current','page')}
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
 function renderPreview(){ const preview=$('#dayPreview');if(!preview)return;const agenda=['Llegada y centro histórico','Castillo de Praga, Puente de Carlos y Kampa','Barrio judío, Ciudad Vieja y paseo junto al río','Vuelta'];preview.innerHTML=days.map((d,i)=>`<a class="preview-card" href="itinerario.html#dia-${d.id}"><span>DÍA ${d.id} · ${d.date.toUpperCase()}</span><b>${agenda[i]}</b><small>Ver día ↗</small></a>`).join('') }
-function renderDays(){ const tabs=$('#dayTabs');if(!tabs)return;tabs.innerHTML=days.map(d=>`<button role="tab" aria-selected="false" class="day-tab" data-day="${d.id}">${d.label}<br><small>${d.date.replace(/^[A-Za-z]+ /,'')}</small></button>`).join('');$$('.day-tab').forEach(b=>b.onclick=()=>selectDay(+b.dataset.day));const deepLink=location.hash.match(/^#dia-(\d)$/);const requestedDay=deepLink?+deepLink[1]:1;selectDay(days.some(d=>d.id===requestedDay)?requestedDay:1)}
+function renderDays(){ const tabs=$('#dayTabs');if(!tabs)return;tabs.innerHTML=days.map(d=>`<button role="tab" aria-selected="false" class="day-tab" data-day="${d.id}">${d.label}<br><small>${d.date.replace(/^\p{L}+ /u,'')}</small></button>`).join('');$$('.day-tab').forEach(b=>b.onclick=()=>selectDay(+b.dataset.day));const deepLink=location.hash.match(/^#dia-(\d)$/);const requestedDay=deepLink?+deepLink[1]:1;selectDay(days.some(d=>d.id===requestedDay)?requestedDay:1)}
 function selectDay(id){
   $$('.day-tab').forEach(b=>{b.classList.toggle('active',+b.dataset.day===id);b.setAttribute('aria-selected',+b.dataset.day===id)});
   const d=days.find(x=>x.id===id);if(!d)return;
