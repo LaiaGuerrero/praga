@@ -16,3 +16,12 @@
 .weather-forecast .weather-day b{display:block;font-size:15px;line-height:1.3}
 .weather-forecast .weather-day .weather-range{font-size:9px;color:var(--muted)}
 .weather-loading{grid-column:1/-1;margin:4px;text-align:center;font-size:12px;color:var(--muted)}
+.timeline-map{padding:10px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.timeline-map:before{background:var(--teal)}
+.timeline-map-title{display:block;color:var(--muted);font-size:10px;letter-spacing:.09em;font-weight:800;text-transform:uppercase}
+.timeline-map-button{display:inline-flex;align-items:center;margin-top:6px;padding:8px 12px;border:1px solid #c9d4cd;border-radius:999px;background:#e9eee8;color:var(--ink);font-size:12px;font-weight:750;text-decoration:none}
+.timeline-map-button:hover{background:#dce7df;border-color:var(--teal)}
+.place-number.day-1{background:#e8c77f;color:var(--ink)}
+.place-number.day-2{background:var(--teal);color:white}
+.place-number.day-3{background:var(--rust);color:white}
+.place-photo{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:10px;margin:0 0 12px}

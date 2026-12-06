@@ -1,5 +1,38 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183b40"><meta name="description" content="Fichas de historia, arte y tecnología de los monumentos de Praga."><title>Lugares · Praga</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"></head>
-<body><a class="skip-link" href="#main">Saltar al contenido</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>Praga <i>guía de viaje</i></span></a><button class="icon-button" id="searchToggle" aria-label="Buscar en la guía" title="Buscar">⌕</button></header>
-<div class="search-panel" id="searchPanel" hidden><label for="searchInput">Busca un lugar, tema o plato</label><div class="search-row"><input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková"><button id="searchClose" class="text-button">Cerrar</button></div><div id="searchResults" class="search-results" aria-live="polite"></div></div>
-<main id="main"><div class="page-heading"><span class="eyebrow">HISTORIA · ARTE · CURIOSIDAD TÉCNICA</span><h1>Lugares</h1><p>Abre cada ficha para leer la historia, la mirada artística y el detalle técnico.</p></div><div class="filter-chips" id="guideFilters" aria-label="Filtrar lugares"></div><div class="map-card"><img src="assets/img/mapa-ruta.svg" alt="Esquema abstracto de las rutas a través de Praga"><div><b>Orientarse por la ciudad</b><p>Esquema sin escala ni nombres: el Moldava y las paradas se leen en el itinerario. Toca una jornada en “Días” para abrir las rutas reales en Google Maps.</p></div></div><div id="placeList" class="place-list"></div></main><nav class="bottom-nav" aria-label="Navegación principal"><a class="nav-item" data-page="inicio" href="index.html"><span>🏠</span><small>Inicio</small></a><a class="nav-item" data-page="itinerario" href="itinerario.html"><span>📅</span><small>Días</small></a><a class="nav-item" data-page="lugares" href="lugares.html"><span>📍</span><small>Lugares</small></a><a class="nav-item" data-page="comida" href="comida.html"><span>🍲</span><small>Comida</small></a><a class="nav-item" data-page="practico" href="practico.html"><span>🧭</span><small>A mano</small></a></nav><script src="app.js"></script></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183b40">
+  <meta name="description" content="Fichas de historia, arte y tecnología de los monumentos de Praga.">
+  <title>Lugares · Praga</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <site-header></site-header>
+  <div class="search-panel" id="searchPanel" hidden>
+    <label for="searchInput">Busca un lugar, tema o plato</label>
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková">
+      <button id="searchClose" class="text-button">Cerrar</button>
+    </div>
+    <div id="searchResults" class="search-results" aria-live="polite"></div>
+  </div>
+  <main id="main">
+    <div class="page-heading">
+      <h1>Lugares</h1>
+      <p>Abre cada ficha para leer la historia, la mirada artística y el detalle técnico.</p>
+    </div>
+    <div class="filter-chips" id="guideFilters" aria-label="Filtrar lugares"></div>
+    <div class="map-card">
+      <img src="assets/mapa.jpg" alt="Mapa ilustrado de Praga y sus barrios">
+    </div>
+    <div id="placeList" class="place-list"></div>
+  </main>
+  <site-nav></site-nav>
+  <script src="site-header.js"></script><script src="site-nav.js"></script><script src="app.js"></script>
+</body>
+</html>
