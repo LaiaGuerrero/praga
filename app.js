@@ -60,8 +60,12 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showView(name){$$('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${name}`));$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',`#${name}`)}
 $$('.nav-item[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+const currentPage=location.pathname.split('/').pop().replace(/\.html?$/,'')||'index';
+const currentNavPage=currentPage==='index'?'inicio':currentPage;
+const currentNavItem=$(`.nav-item[data-page="${currentNavPage}"]`);
+if(currentNavItem){currentNavItem.classList.add('active');currentNavItem.setAttribute('aria-current','page')}
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
-function renderPreview(){ const preview=$('#dayPreview');if(!preview)return;const agenda=['Llegada y centro histórico','Castillo de Praga, Puente de Carlos y Kampa','Barrio judío, Ciudad Vieja y paseo junto al río','Vuelta'];preview.innerHTML=days.map((d,i)=>`<a class="preview-card" href="itinerario.html#dia-${d.id}"><span>DÍA ${d.id} · ${d.date.toUpperCase()}</span><b>${agenda[i]}</b><small>Ver jornada ↗</small></a>`).join('') }
+function renderPreview(){ const preview=$('#dayPreview');if(!preview)return;const agenda=['Llegada y centro histórico','Castillo de Praga, Puente de Carlos y Kampa','Barrio judío, Ciudad Vieja y paseo junto al río','Vuelta'];preview.innerHTML=days.map((d,i)=>`<a class="preview-card" href="itinerario.html#dia-${d.id}"><span>DÍA ${d.id} · ${d.date.toUpperCase()}</span><b>${agenda[i]}</b><small>Ver día ↗</small></a>`).join('') }
 function renderDays(){ const tabs=$('#dayTabs');if(!tabs)return;tabs.innerHTML=days.map(d=>`<button role="tab" aria-selected="false" class="day-tab" data-day="${d.id}">${d.label}<br><small>${d.date.replace(/^[A-Za-z]+ /,'')}</small></button>`).join('');$$('.day-tab').forEach(b=>b.onclick=()=>selectDay(+b.dataset.day));const deepLink=location.hash.match(/^#dia-(\d)$/);const requestedDay=deepLink?+deepLink[1]:1;selectDay(days.some(d=>d.id===requestedDay)?requestedDay:1)}
 function selectDay(id){
   $$('.day-tab').forEach(b=>{b.classList.toggle('active',+b.dataset.day===id);b.setAttribute('aria-selected',+b.dataset.day===id)});
