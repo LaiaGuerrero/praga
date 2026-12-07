@@ -15,12 +15,12 @@
       <img class="practical-photo" src="assets/practico/vuelos.jpg" alt="Imagen de los vuelos del viaje" loading="lazy" decoding="async">
     </figure>
     <div class="flight-card">
-      <span class="eyebrow">IDA · Nº Vuelo: VY1194</span>
-      <div class="flight-route"><div><small>Barcelona</small><b>07:50</b></div><span aria-hidden="true">✈️</span><div><small>Praga</small><b>10:20</b></div></div>
+      <span class="eyebrow">IDA | Nº Vuelo: VY1194</span>
+      <div class="flight-route"><div><small>Aeropuerto Josep Tarradellas Barcelona-El Prat</small><b>07:50</b><small class="flight-terminal">Terminal 1</small></div><span aria-hidden="true">✈️</span><div><small>Václav Havel Aeroport Praga</small><b>10:20</b><small class="flight-terminal">Terminal 2</small></div></div>
     </div>
     <div class="flight-card return">
-      <span class="eyebrow">VUELTA · Nº Vuelo: FR3040</span>
-      <div class="flight-route"><div><small>Praga</small><b>14:50</b></div><span aria-hidden="true">✈️</span><div><small>Salida</small><b>17:15</b></div></div>
+      <span class="eyebrow">VUELTA | Nº Vuelo: FR3040</span>
+      <div class="flight-route"><div><small>Václav Havel Aeroport Praga</small><b>14:50</b><small class="flight-terminal">Terminal 2</small></div><span aria-hidden="true">✈️</span><div><small>Aeropuerto Josep Tarradellas Barcelona-El Prat</small><b>17:15</b><small class="flight-terminal">Terminal 1</small></div></div>
     </div>
   </section>
 
@@ -43,25 +43,25 @@
   <section class="practical-section" aria-labelledby="currencyHeading">
     <h2 class="subhead" id="currencyHeading">Conversor de moneda</h2>
     <figure class="practical-image" data-image-placeholder>
-      <div class="practical-image-placeholder"><b>Añade una imagen</b><small>assets/practico/cambio.jpg</small></div>
+      <div class="practical-image-placeholder"><small>assets/practico/cambio.jpg</small></div>
       <img class="practical-photo" src="assets/practico/cambio.jpg" alt="Imagen para la sección de cambio de moneda" loading="lazy" decoding="async">
     </figure>
     <div class="currency-card">
       <div class="currency-modes" role="group" aria-label="Dirección de conversión">
-        <button class="currency-mode-button active" id="czkToEur" type="button" aria-pressed="true" aria-label="Convertir coronas checas a euros">CZK → € <small>Principal</small></button>
+        <button class="currency-mode-button active" id="czkToEur" type="button" aria-pressed="true" aria-label="Convertir coronas checas a euros">CZK → €</button>
         <button class="currency-mode-button" id="eurToCzk" type="button" aria-pressed="false" aria-label="Convertir euros a coronas checas">€ → CZK</button>
       </div>
       <div class="currency-fields">
         <div class="currency-field">
-          <label for="currencyAmount" id="currencyAmountLabel">Importe en coronas checas (CZK)</label>
-          <input id="currencyAmount" type="number" min="0" step="0.01" value="100" inputmode="decimal">
+          <label for="currencyAmount" id="currencyAmountLabel">Importe en CZK</label>
+          <input id="currencyAmount" type="number" min="0" step="0.01" value="1" inputmode="decimal">
         </div>
         <div class="currency-field">
-          <label for="czkRate">Cambio orientativo (CZK por 1 €)</label>
-          <input id="czkRate" type="number" min="0.01" step="0.01" value="25" inputmode="decimal">
+          <label for="czkRate" id="currencyRateLabel">Cambio aprox (EUR por 1 CZK)</label>
+          <input id="czkRate" type="number" min="0.001" step="0.001" value="0.041" readonly aria-readonly="true">
         </div>
       </div>
-      <div class="currency-output"><span id="currencyResultLabel">Resultado en euros</span><output id="currencyResult" for="currencyAmount czkRate" aria-live="polite">4,00 €</output></div>
+      <div class="currency-output"><span id="currencyResultLabel">Resultado en euros</span><output id="currencyResult" for="currencyAmount czkRate" aria-live="polite">0,041 €</output></div>
     </div>
   </section>
 
@@ -77,10 +77,10 @@
       <a class="secondary-button outline" href="https://pid.cz/en/travel-information/pid-mobile-app/" target="_blank" rel="noreferrer">Información oficial ↗</a>
     </div>
     <div class="price-grid">
-      <div><small>30 min</small><b>36 CZK</b><span>≈ 1,44 €</span></div>
-      <div><small>90 min</small><b>46 CZK</b><span>≈ 1,84 €</span></div>
-      <div><small>24 horas</small><b>140 CZK</b><span>≈ 5,60 €</span></div>
-      <div><small>72 horas</small><b>340 CZK</b><span>≈ 13,60 €</span></div>
+      <div><small>30 min</small><b>36 CZK</b><span>≈ 1,48 €</span></div>
+      <div><small>90 min</small><b>46 CZK</b><span>≈ 1,89 €</span></div>
+      <div><small>24 horas</small><b>140 CZK</b><span>≈ 5,74 €</span></div>
+      <div><small>72 horas</small><b>340 CZK</b><span>≈ 13,93 €</span></div>
     </div>
   </section>
 
@@ -112,8 +112,9 @@
       <div class="practical-image-placeholder"><b>Añade una imagen</b><small>assets/practico/entrada-castillo.jpg</small></div>
       <img class="practical-photo" src="assets/practico/entrada-castillo.jpg" alt="Imagen de la entrada al Castillo de Praga" loading="lazy" decoding="async">
     </figure>
-    
-    <a class="secondary-button" href="https://www.getyourguide.com/booking/O88EDEJPGJXWGIO0UHCXO6RAQA7M3LEM" target="_blank" rel="noreferrer">Entrada al Castillo de Praga · GetYourGuide ↗</a>
+    <div class="button-row">
+      <a class="secondary-button" href="https://www.getyourguide.com/booking/O88EDEJPGJXWGIO0UHCXO6RAQA7M3LEM" target="_blank" rel="noreferrer">Entrada al Castillo de Praga · GetYourGuide ↗</a>
+    </div>
   </section>
 </main>
 <site-nav></site-nav><script src="site-header.js"></script><script src="site-nav.js"></script><script src="app.js"></script></body></html>

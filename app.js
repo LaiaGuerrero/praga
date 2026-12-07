@@ -81,7 +81,15 @@ const currentNavPage=currentPage==='index'?'inicio':currentPage;
 const currentNavItem=$(`.nav-item[data-page="${currentNavPage}"]`);
 if(currentNavItem){currentNavItem.classList.add('active');currentNavItem.setAttribute('aria-current','page')}
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
-function renderPreview(){ const preview=$('#dayPreview');if(!preview)return;const agenda=['Llegada y centro histórico','Castillo de Praga, Puente de Carlos y Kampa','Barrio judío, Ciudad Vieja y paseo junto al río','Vuelta a casa :('];preview.innerHTML=days.map((d,i)=>`<a class="preview-card" href="itinerario.html#dia-${d.id}"><span>DÍA ${d.id} · ${d.date.toUpperCase()}</span><b>${agenda[i]}</b><small>Ver día ↗</small></a>`).join('') }
+function renderPreview(){
+  const preview=$('#dayPreview');
+  if(!preview)return;
+  const agenda=['Llegada y centro histórico','Castillo de Praga, Puente de Carlos y Kampa','Barrio judío, Ciudad Vieja y paseo junto al río','Vuelta a casa :('];
+  preview.innerHTML=days.map((d,i)=>{
+    const [weekday,day,month]=d.date.split(/\s+/);
+    return `<a class="preview-card" href="itinerario.html#dia-${d.id}"><div class="preview-card-meta"><span class="preview-date"><strong>${day}</strong><small>${month}</small></span><span class="preview-weekday">${weekday}</span></div><b>${agenda[i]}</b><small class="preview-card-link">Ver recorrido <span aria-hidden="true">↗</span></small></a>`;
+  }).join('');
+}
 function renderDays(){ const tabs=$('#dayTabs');if(!tabs)return;tabs.innerHTML=days.map(d=>`<button role="tab" aria-selected="false" class="day-tab" data-day="${d.id}">${d.label}<br><small>${d.date.replace(/^\p{L}+ /u,'')}</small></button>`).join('');$$('.day-tab').forEach(b=>b.onclick=()=>selectDay(+b.dataset.day));const deepLink=location.hash.match(/^#dia-(\d)$/);const requestedDay=deepLink?+deepLink[1]:1;selectDay(days.some(d=>d.id===requestedDay)?requestedDay:1)}
 function selectDay(id){
   $$('.day-tab').forEach(b=>{b.classList.toggle('active',+b.dataset.day===id);b.setAttribute('aria-selected',+b.dataset.day===id)});
@@ -131,12 +139,12 @@ searchToggle.setAttribute('aria-expanded','false');searchToggle.onclick=()=>{sea
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!searchPanel.hidden){closeSearch();searchToggle.focus()}});
 searchInput.addEventListener('input',()=>{const q=searchInput.value.trim().toLocaleLowerCase('es');if(q.length<2){$('#searchResults').innerHTML='';return}const hits=places.filter(p=>`${p.name} ${p.local} ${p.period} ${p.story} ${p.art} ${p.tech}`.toLocaleLowerCase('es').includes(q)).slice(0,8);const mealHits=foods.filter(f=>f.join(' ').toLocaleLowerCase('es').includes(q));$('#searchResults').innerHTML=[...hits.map(p=>`<a class="search-result" href="lugares.html#place-${p.id}" data-search-place><b>${p.name}</b><small>${p.local} · ${days[p.day-1].date}</small></a>`),...mealHits.map(f=>`<a class="search-result" href="comida.html" data-search-food><b>${f[1]}</b><small>Comida y bebida</small></a>`)].join('')||'<p class="empty-state">No encontré ese término. Prueba otro nombre o tema.</p>'});
 const currencyAmount=$('#currencyAmount'),czkRate=$('#czkRate'),currencyResult=$('#currencyResult');
-const currencyAmountLabel=$('#currencyAmountLabel'),currencyResultLabel=$('#currencyResultLabel');
+const currencyAmountLabel=$('#currencyAmountLabel'),currencyRateLabel=$('#currencyRateLabel'),currencyResultLabel=$('#currencyResultLabel');
 const czkToEur=$('#czkToEur'),eurToCzk=$('#eurToCzk');
-if(currencyAmount&&czkRate&&currencyResult&&currencyAmountLabel&&currencyResultLabel&&czkToEur&&eurToCzk){
+if(currencyAmount&&czkRate&&currencyResult&&currencyAmountLabel&&currencyRateLabel&&currencyResultLabel&&czkToEur&&eurToCzk){
   let direction='czk-to-eur';
-  const formatCZK=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2});
-  const formatEUR=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+  const formatCZK=new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const formatEUR=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:3});
   const updateCurrency=()=>{
     const amountText=currencyAmount.value.trim(),rateText=czkRate.value.trim();
     const amount=Number(amountText),rate=Number(rateText);
@@ -144,7 +152,7 @@ if(currencyAmount&&czkRate&&currencyResult&&currencyAmountLabel&&currencyResultL
       currencyResult.textContent='Introduce valores válidos';
       return;
     }
-    const result=direction==='czk-to-eur'?amount/rate:amount*rate;
+    const result=amount*rate;
     if(!Number.isFinite(result)){
       currencyResult.textContent='Importe fuera de rango';
       return;
@@ -153,15 +161,13 @@ if(currencyAmount&&czkRate&&currencyResult&&currencyAmountLabel&&currencyResultL
   };
   const setDirection=nextDirection=>{
     if(direction!==nextDirection){
-      const amount=Number(currencyAmount.value),rate=Number(czkRate.value);
-      if(currencyAmount.value.trim()&&Number.isFinite(amount)&&Number.isFinite(rate)&&amount>=0&&rate>0){
-        const converted=direction==='czk-to-eur'?amount/rate:amount*rate;
-        if(Number.isFinite(converted))currencyAmount.value=String(Number(converted.toFixed(2)));
-      }
       direction=nextDirection;
+      currencyAmount.value='1';
     }
     const isCzkToEur=direction==='czk-to-eur';
-    currencyAmountLabel.textContent=isCzkToEur?'Importe en coronas checas (CZK)':'Importe en euros (€)';
+    currencyAmountLabel.textContent=isCzkToEur?'Importe en CZK':'Importe en €';
+    currencyRateLabel.textContent=isCzkToEur?'Cambio aprox (EUR por 1 CZK)':'Cambio aprox (CZK por 1 €)';
+    czkRate.value=isCzkToEur?'0.041':'24.40';
     currencyResultLabel.textContent=isCzkToEur?'Resultado en euros':'Resultado en coronas checas';
     czkToEur.classList.toggle('active',isCzkToEur);
     eurToCzk.classList.toggle('active',!isCzkToEur);
@@ -170,10 +176,9 @@ if(currencyAmount&&czkRate&&currencyResult&&currencyAmountLabel&&currencyResultL
     updateCurrency();
   };
   currencyAmount.addEventListener('input',updateCurrency);
-  czkRate.addEventListener('input',updateCurrency);
   czkToEur.addEventListener('click',()=>setDirection('czk-to-eur'));
   eurToCzk.addEventListener('click',()=>setDirection('eur-to-czk'));
-  updateCurrency();
+  setDirection('czk-to-eur');
 }
 const initial=location.hash.replace('#','');if(['inicio','dias','guia','sabores','practico'].includes(initial))showView(initial);
 const weatherForecast=$('#weatherForecast');
