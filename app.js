@@ -130,20 +130,49 @@ const closeSearch=()=>{searchPanel.hidden=true;searchToggle.setAttribute('aria-e
 searchToggle.setAttribute('aria-expanded','false');searchToggle.onclick=()=>{searchPanel.hidden=!searchPanel.hidden;searchToggle.setAttribute('aria-expanded',String(!searchPanel.hidden));if(!searchPanel.hidden)searchInput.focus()};$('#searchClose').onclick=closeSearch;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!searchPanel.hidden){closeSearch();searchToggle.focus()}});
 searchInput.addEventListener('input',()=>{const q=searchInput.value.trim().toLocaleLowerCase('es');if(q.length<2){$('#searchResults').innerHTML='';return}const hits=places.filter(p=>`${p.name} ${p.local} ${p.period} ${p.story} ${p.art} ${p.tech}`.toLocaleLowerCase('es').includes(q)).slice(0,8);const mealHits=foods.filter(f=>f.join(' ').toLocaleLowerCase('es').includes(q));$('#searchResults').innerHTML=[...hits.map(p=>`<a class="search-result" href="lugares.html#place-${p.id}" data-search-place><b>${p.name}</b><small>${p.local} · ${days[p.day-1].date}</small></a>`),...mealHits.map(f=>`<a class="search-result" href="comida.html" data-search-food><b>${f[1]}</b><small>Comida y bebida</small></a>`)].join('')||'<p class="empty-state">No encontré ese término. Prueba otro nombre o tema.</p>'});
-const euroAmount=$('#euroAmount'),czkRate=$('#czkRate'),czkResult=$('#czkResult');
-if(euroAmount&&czkRate&&czkResult){
+const currencyAmount=$('#currencyAmount'),czkRate=$('#czkRate'),currencyResult=$('#currencyResult');
+const currencyAmountLabel=$('#currencyAmountLabel'),currencyResultLabel=$('#currencyResultLabel');
+const czkToEur=$('#czkToEur'),eurToCzk=$('#eurToCzk');
+if(currencyAmount&&czkRate&&currencyResult&&currencyAmountLabel&&currencyResultLabel&&czkToEur&&eurToCzk){
+  let direction='czk-to-eur';
   const formatCZK=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2});
+  const formatEUR=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
   const updateCurrency=()=>{
-    const amountText=euroAmount.value.trim(),rateText=czkRate.value.trim();
+    const amountText=currencyAmount.value.trim(),rateText=czkRate.value.trim();
     const amount=Number(amountText),rate=Number(rateText);
     if(!amountText||!rateText||!Number.isFinite(amount)||!Number.isFinite(rate)||amount<0||rate<=0){
-      czkResult.textContent='Introduce valores válidos';
+      currencyResult.textContent='Introduce valores válidos';
       return;
     }
-    czkResult.textContent=`${formatCZK.format(amount*rate)} CZK`;
+    const result=direction==='czk-to-eur'?amount/rate:amount*rate;
+    if(!Number.isFinite(result)){
+      currencyResult.textContent='Importe fuera de rango';
+      return;
+    }
+    currencyResult.textContent=direction==='czk-to-eur'?formatEUR.format(result):`${formatCZK.format(result)} CZK`;
   };
-  euroAmount.addEventListener('input',updateCurrency);
+  const setDirection=nextDirection=>{
+    if(direction!==nextDirection){
+      const amount=Number(currencyAmount.value),rate=Number(czkRate.value);
+      if(currencyAmount.value.trim()&&Number.isFinite(amount)&&Number.isFinite(rate)&&amount>=0&&rate>0){
+        const converted=direction==='czk-to-eur'?amount/rate:amount*rate;
+        if(Number.isFinite(converted))currencyAmount.value=String(Number(converted.toFixed(2)));
+      }
+      direction=nextDirection;
+    }
+    const isCzkToEur=direction==='czk-to-eur';
+    currencyAmountLabel.textContent=isCzkToEur?'Importe en coronas checas (CZK)':'Importe en euros (€)';
+    currencyResultLabel.textContent=isCzkToEur?'Resultado en euros':'Resultado en coronas checas';
+    czkToEur.classList.toggle('active',isCzkToEur);
+    eurToCzk.classList.toggle('active',!isCzkToEur);
+    czkToEur.setAttribute('aria-pressed',String(isCzkToEur));
+    eurToCzk.setAttribute('aria-pressed',String(!isCzkToEur));
+    updateCurrency();
+  };
+  currencyAmount.addEventListener('input',updateCurrency);
   czkRate.addEventListener('input',updateCurrency);
+  czkToEur.addEventListener('click',()=>setDirection('czk-to-eur'));
+  eurToCzk.addEventListener('click',()=>setDirection('eur-to-czk'));
   updateCurrency();
 }
 const initial=location.hash.replace('#','');if(['inicio','dias','guia','sabores','practico'].includes(initial))showView(initial);

@@ -41,23 +41,27 @@
   </section>
 
   <section class="practical-section" aria-labelledby="currencyHeading">
-    <h2 class="subhead" id="currencyHeading">Conversor de euros a coronas</h2>
+    <h2 class="subhead" id="currencyHeading">Conversor de moneda</h2>
     <figure class="practical-image" data-image-placeholder>
       <div class="practical-image-placeholder"><b>Añade una imagen</b><small>assets/practico/cambio.jpg</small></div>
       <img class="practical-photo" src="assets/practico/cambio.jpg" alt="Imagen para la sección de cambio de moneda" loading="lazy" decoding="async">
     </figure>
     <div class="currency-card">
+      <div class="currency-modes" role="group" aria-label="Dirección de conversión">
+        <button class="currency-mode-button active" id="czkToEur" type="button" aria-pressed="true" aria-label="Convertir coronas checas a euros">CZK → € <small>Principal</small></button>
+        <button class="currency-mode-button" id="eurToCzk" type="button" aria-pressed="false" aria-label="Convertir euros a coronas checas">€ → CZK</button>
+      </div>
       <div class="currency-fields">
         <div class="currency-field">
-          <label for="euroAmount">Euros (€)</label>
-          <input id="euroAmount" type="number" min="0" step="0.01" value="1" inputmode="decimal">
+          <label for="currencyAmount" id="currencyAmountLabel">Importe en coronas checas (CZK)</label>
+          <input id="currencyAmount" type="number" min="0" step="0.01" value="100" inputmode="decimal">
         </div>
         <div class="currency-field">
-          <label for="czkRate">Coronas checas (CZK)</label>
+          <label for="czkRate">Cambio orientativo (CZK por 1 €)</label>
           <input id="czkRate" type="number" min="0.01" step="0.01" value="25" inputmode="decimal">
         </div>
       </div>
-      <div class="currency-output"><span>Resultado</span><output id="czkResult" for="euroAmount czkRate" aria-live="polite">25 CZK</output></div>
+      <div class="currency-output"><span id="currencyResultLabel">Resultado en euros</span><output id="currencyResult" for="currencyAmount czkRate" aria-live="polite">4,00 €</output></div>
     </div>
   </section>
 
@@ -88,11 +92,11 @@
     </figure>
     <div class="market-card">
       <b>Plaza de la Ciudad Vieja y Plaza de Wenceslao</b>
-      <p>Todos los días de 10:00 a 22:00. En la Plaza de la Ciudad Vieja suele haber música y un espectáculo de luces del árbol al anochecer.</p>
+      <p>Todos los días de 10:00 a 22:00.</p>
     </div>
     <div class="market-card">
       <b>Náměstí Míru y Náměstí Republiky</b>
-      <p>Ambos mercados terminan el 24 de diciembre. De 10:00 a 20:00.</p>
+      <p>De 10:00 a 20:00.</p>
     </div>
     <div class="button-row">
       <a class="secondary-button" href="https://prague.eu/en/christmas-markets" target="_blank" rel="noreferrer">Mercados · Prague City Tourism ↗</a>
