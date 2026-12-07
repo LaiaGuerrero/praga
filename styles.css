@@ -320,3 +320,65 @@ body{
 .flight-card p,.flight-route small{color:#52615e}
 .flight-route b{color:var(--ink)}
 .flight-route>span{font-size:24px;filter:drop-shadow(0 2px 3px rgba(24,59,64,.14))}
+.practical-section{
+  margin:40px 0 0;
+  padding-bottom:36px;
+  border-bottom:1px solid rgba(57,115,119,.14);
+}
+.page-heading+.practical-section{margin-top:12px}
+.practical-section:last-child{border-bottom:0;padding-bottom:12px}
+.practical-section .subhead{margin:0 17px 15px;font-size:24px}
+.practical-image{
+  position:relative;
+  display:grid;
+  place-items:center;
+  aspect-ratio:16/9;
+  min-height:160px;
+  max-height:340px;
+  margin:0 17px 18px;
+  overflow:hidden;
+  border:1px dashed rgba(57,115,119,.34);
+  border-radius:20px;
+  background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.94),transparent 48%),linear-gradient(145deg,rgba(233,238,232,.76),rgba(255,254,250,.62));
+  box-shadow:0 9px 24px rgba(24,59,64,.08),inset 0 1px 0 rgba(255,255,255,.92);
+  backdrop-filter:blur(16px) saturate(145%);
+  -webkit-backdrop-filter:blur(16px) saturate(145%);
+}
+.practical-image-placeholder{
+  display:grid;
+  justify-items:center;
+  gap:5px;
+  padding:20px;
+  color:var(--ink);
+  text-align:center;
+}
+.practical-image-placeholder b{font-size:14px}
+.practical-image-placeholder small{color:var(--muted);font-size:10px}
+.practical-photo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity .2s ease;
+}
+.practical-image.has-image{border-style:solid}
+.practical-image.has-image .practical-photo{opacity:1}
+.practical-image.has-image .practical-image-placeholder{display:none}
+.practical-photo[hidden]{display:none}
+.ticket-link-placeholder{
+  margin:0 17px;
+  border:1px dashed rgba(57,115,119,.42);
+  background:rgba(255,254,250,.68);
+  color:var(--ink);
+  cursor:default;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.ticket-link-placeholder:hover{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+@media(max-width:520px){
+  .practical-section{margin-top:34px;padding-bottom:30px}
+  .page-heading+.practical-section{margin-top:8px}
+  .practical-section .subhead{font-size:22px}
+  .practical-image{min-height:145px;border-radius:17px}
+}

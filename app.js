@@ -106,20 +106,25 @@ function filterPlaces(cat){
     return `<details class="place-card" id="place-${p.id}"><summary><span class="place-number day-${p.day}">${20+p.day}</span><span><h3>${p.name}</h3><small>${p.local} · ${p.period}</small></span></summary><div class="place-body"><img class="place-photo" src="assets/places/${p.id}.jpg" alt="Fotografía de ${escapeHTML(p.name)}" loading="lazy" decoding="async"><p>${p.story}</p><p class="lens art"><b>Historia del arte</b> · ${p.art}</p><p class="lens"><b>La mirada técnica</b> · ${p.tech}</p><p><b>Fijaos en:</b> ${p.look}</p><a class="source-link" href="${p.source}" target="_blank" rel="noreferrer">Fuente y más información ↗</a></div></details>`;
   }).join('');
 }
+function initialiseImagePlaceholders(root){
+  root.querySelectorAll('[data-image-placeholder] img').forEach(image=>{
+    const container=image.closest('[data-image-placeholder]');
+    const showImage=()=>container.classList.add('has-image');
+    if(image.complete){
+      if(image.naturalWidth)showImage();
+      else{image.alt='';image.hidden=true}
+      return;
+    }
+    image.addEventListener('load',showImage,{once:true});
+    image.addEventListener('error',()=>{image.alt='';image.hidden=true},{once:true});
+  });
+}
 function renderFoods(){
   const list=$('#foodList');
   if(!list)return;
-  list.innerHTML=foods.map(([icon,name,desc,imageId])=>`<details class="food-card"><summary><span class="food-icon" aria-hidden="true">${icon}</span><span class="food-summary-copy"><h2>${name}</h2><p>${desc}</p></span></summary><div class="food-details"><div class="food-image"><div class="food-image-placeholder" aria-hidden="true">Imagen pendiente · ${imageId}.jpg</div><img class="food-photo" src="assets/foods/${imageId}.jpg" alt="Fotografía de ${escapeHTML(name)}" loading="lazy" decoding="async"></div></div></details>`).join('');
-  list.querySelectorAll('.food-photo').forEach(image=>{
-    const showImage=()=>image.parentElement.classList.add('has-image');
-    if(image.complete&&image.naturalWidth)showImage();
-    else{
-      image.addEventListener('load',showImage,{once:true});
-      image.addEventListener('error',()=>{image.alt='';image.hidden=true},{once:true});
-    }
-  });
+  list.innerHTML=foods.map(([icon,name,desc,imageId])=>`<details class="food-card"><summary><span class="food-icon" aria-hidden="true">${icon}</span><span class="food-summary-copy"><h2>${name}</h2><p>${desc}</p></span></summary><div class="food-details"><div class="food-image" data-image-placeholder><div class="food-image-placeholder" aria-hidden="true">Imagen pendiente · ${imageId}.jpg</div><img class="food-photo" src="assets/foods/${imageId}.jpg" alt="Fotografía de ${escapeHTML(name)}" loading="lazy" decoding="async"></div></div></details>`).join('');
 }
-renderPreview();renderDays();renderPlaces();renderFoods();
+renderPreview();renderDays();renderPlaces();renderFoods();initialiseImagePlaceholders(document);
 const searchToggle=$('#searchToggle'),searchPanel=$('#searchPanel'),searchInput=$('#searchInput');
 const closeSearch=()=>{searchPanel.hidden=true;searchToggle.setAttribute('aria-expanded','false');searchInput.value='';$('#searchResults').innerHTML=''};
 searchToggle.setAttribute('aria-expanded','false');searchToggle.onclick=()=>{searchPanel.hidden=!searchPanel.hidden;searchToggle.setAttribute('aria-expanded',String(!searchPanel.hidden));if(!searchPanel.hidden)searchInput.focus()};$('#searchClose').onclick=closeSearch;
