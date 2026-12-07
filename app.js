@@ -38,7 +38,7 @@ const days=[
   {time:'Tarde',title:'Plaza de Wenceslao y Museo Nacional',text:'Subid el bulevar, mirad el remate neorrenacentista del Museo Nacional y la estatua de san Wenceslao.',place:'wenceslas'},
   {time:'Después',title:'Pasaje Lucerna',text:'Entrad a la galería comercial y buscad el caballo invertido de David Černý.',place:'lucerna'},
   {time:'Atardecer',title:'Plaza de la Ciudad Vieja',text:'Caminad por el centro histórico hasta el reloj, las torres de Týn y el mercado navideño.',place:'oldtown'}],maps:[['Wenceslao · Lucerna · Plaza Vieja','https://www.google.com/maps/dir/?api=1&origin=Hotel+Prague+Star,+Ve+Sme%C4%8Dk%C3%A1ch+12,+Prague&destination=Old+Town+Square,+Prague&waypoints=National+Museum,+Prague%7CLucerna+Passage,+Prague&travelmode=walking',5]]},
- {id:2,label:'Día 2',date:'Mar 22 dic',title:'Castillo, Malá Strana y el puente',intro:'Entrada al Castillo a las 9:00 (hora indicada). Empieza arriba y termina cruzando el Moldava.',alert:'En invierno, los edificios históricos del Castillo publican horario de 9:00 a 17:00. El boleto principal ha figurado en 450 CZK adulto; confirma precio, acceso a San Vito y avisos del día. Sal del hotel alrededor de las 8:05–8:15.',stops:[
+ {id:2,label:'Día 2',date:'Mar 22 dic',title:'Castillo, Malá Strana y el puente',intro:'Entrada al Castillo a las 9:00 (hora indicada). Empieza arriba y termina cruzando el Moldava.',alert:'En invierno, los edificios históricos del Castillo publican horario de 9:00 a 16:00. El boleto principal ha figurado en 450 CZK adulto; confirma precio, acceso a San Vito y avisos del día. Sal del hotel alrededor de las 8:05–8:15.',stops:[
   {time:'08:10 aprox.',title:'Hotel → Castillo',text:'Camina a I. P. Pavlova, tranvía 22 hasta Pražský hrad y luego unos minutos a pie. Comprueba el planificador PID la víspera.',place:'castle'},
   {time:'09:00',title:'Recinto y Catedral de San Vito',text:'Patios, Catedral, Capilla de San Wenceslao y vidriera de Mucha. La visita interior puede cambiar por servicios.',place:'vitus'},
   {time:'Media mañana',title:'Palacio Real y Basílica de San Jorge',text:'Bóveda de Ried, ventana de 1618 y arquitectura románica.',place:'vladislav'},
@@ -57,8 +57,19 @@ const days=[
   {time:'Alternativa',title:'Taxi reservado',text:'Usa Uber Airport u otra app que muestre el precio antes de confirmar. En Nochebuena no lo dejes para última hora.'},
   {time:'Antes de salir',title:'Lista rápida',text:'Pasaportes, tarjetas de embarque, maletas, check-out y confirmación de terminal.'}],maps:[['Hotel → aeropuerto (transporte público)','https://www.google.com/maps/dir/?api=1&origin=Hotel+Prague+Star,+Ve+Sme%C4%8Dk%C3%A1ch+12,+Prague&destination=V%C3%A1clav+Havel+Airport+Prague&travelmode=transit',-1],['Hotel → aeropuerto (coche)','https://www.google.com/maps/dir/?api=1&origin=Hotel+Prague+Star,+Ve+Sme%C4%8Dk%C3%A1ch+12,+Prague&destination=V%C3%A1clav+Havel+Airport+Prague&travelmode=driving',1]]}
 ];
+days[0].maps.unshift(['Aeropuerto → Hotel Prague Star','https://www.google.com/maps/dir/?api=1&origin=V%C3%A1clav+Havel+Airport+Prague&destination=Hotel+Prague+Star,+Ve+Sme%C4%8Dk%C3%A1ch+12,+Prague&travelmode=transit',4]);
 const foods=[
- ['🥣','Kulajda','Sopa cremosa de setas, eneldo y huevo. Perfecta para una pausa de invierno.'],['🥩','Svíčková na smetaně','Ternera con salsa cremosa de verduras, dumplings de pan, arándanos y limón. El contraste dulce y ácido es parte de la gracia.'],['🍲','Guláš con knedlíky','Guiso de carne acompañado de dumplings; pregunta si son de pan o patata.'],['🥬','Vepřo-knedlo-zelo','Cerdo asado, dumplings y col: un clásico contundente.'],['🧀','Smažený sýr (smažák)','Queso empanado y frito, normalmente con patatas y salsa tártara; opción sin carne.'],['🥪','Chlebíčky','Canapés abiertos sobre pan. La tradición praguense se remonta a 1916.'],['🍞','Vánočka','Pan dulce navideño trenzado con pasas y almendras.'],['🍪','Vanilkové rohlíčky y perníčky','Galletitas navideñas de vainilla y de especias.'],['☕','Svařák / medovina','Vino caliente especiado o hidromiel en los puestos; suele haber bebidas calientes sin alcohol.'],['🐟','Carpa y sopa de pescado','La cena checa tradicional del 24 suele ser carpa empanada con ensalada de patata y sopa de pescado. Reservad si queréis probarla fuera de casa.']
+ ['🥣','Kulajda','Sopa cremosa de setas, eneldo y huevo. Perfecta para una pausa de invierno.','kulajda'],
+ ['🥩','Svíčková na smetaně','Ternera con salsa cremosa de verduras, dumplings de pan, arándanos y limón. El contraste dulce y ácido es parte de la gracia.','svickova'],
+ ['🍲','Guláš con knedlíky','Guiso de carne acompañado de dumplings; pregunta si son de pan o patata.','gulas'],
+ ['🥬','Vepřo-knedlo-zelo','Cerdo asado, dumplings y col: un clásico contundente.','vepro-knedlo-zelo'],
+ ['🧀','Smažený sýr (smažák)','Queso empanado y frito, normalmente con patatas y salsa tártara; opción sin carne.','smazeny-syr'],
+ ['🥪','Chlebíčky','Canapés abiertos sobre pan. La tradición praguense se remonta a 1916.','chlebicky'],
+ ['🍞','Vánočka','Pan dulce navideño trenzado con pasas y almendras.','vanocka'],
+ ['🍪','Vanilkové rohlíčky y perníčky','Galletitas navideñas de vainilla y de especias.','vanilkove-rohlicky'],
+ ['☕','Svařák / medovina','Vino caliente especiado o hidromiel en los puestos; suele haber bebidas calientes sin alcohol.','svarak-medovina'],
+ ['🐟','Carpa y sopa de pescado','La cena checa tradicional del 24 suele ser carpa empanada con ensalada de patata y sopa de pescado. Reservad si queréis probarla fuera de casa.','carpa-sopa-pescado'],
+ ['🍩','Trdelník','Dulce de masa enrollada en un cilindro, asada y cubierta de azúcar y canela; a veces se sirve rellena.','trdelnik']
 ];
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -95,13 +106,41 @@ function filterPlaces(cat){
     return `<details class="place-card" id="place-${p.id}"><summary><span class="place-number day-${p.day}">${20+p.day}</span><span><h3>${p.name}</h3><small>${p.local} · ${p.period}</small></span></summary><div class="place-body"><img class="place-photo" src="assets/places/${p.id}.jpg" alt="Fotografía de ${escapeHTML(p.name)}" loading="lazy" decoding="async"><p>${p.story}</p><p class="lens art"><b>Historia del arte</b> · ${p.art}</p><p class="lens"><b>La mirada técnica</b> · ${p.tech}</p><p><b>Fijaos en:</b> ${p.look}</p><a class="source-link" href="${p.source}" target="_blank" rel="noreferrer">Fuente y más información ↗</a></div></details>`;
   }).join('');
 }
-function renderFoods(){ const list=$('#foodList');if(!list)return;list.innerHTML=foods.map(([icon,name,desc])=>`<article class="food-card"><span class="food-icon">${icon}</span><div><h2>${name}</h2><p>${desc}</p></div></article>`).join('') }
+function renderFoods(){
+  const list=$('#foodList');
+  if(!list)return;
+  list.innerHTML=foods.map(([icon,name,desc,imageId])=>`<details class="food-card"><summary><span class="food-icon" aria-hidden="true">${icon}</span><span class="food-summary-copy"><h2>${name}</h2><p>${desc}</p></span></summary><div class="food-details"><div class="food-image"><div class="food-image-placeholder" aria-hidden="true">Imagen pendiente · ${imageId}.jpg</div><img class="food-photo" src="assets/foods/${imageId}.jpg" alt="Fotografía de ${escapeHTML(name)}" loading="lazy" decoding="async"></div></div></details>`).join('');
+  list.querySelectorAll('.food-photo').forEach(image=>{
+    const showImage=()=>image.parentElement.classList.add('has-image');
+    if(image.complete&&image.naturalWidth)showImage();
+    else{
+      image.addEventListener('load',showImage,{once:true});
+      image.addEventListener('error',()=>{image.alt='';image.hidden=true},{once:true});
+    }
+  });
+}
 renderPreview();renderDays();renderPlaces();renderFoods();
 const searchToggle=$('#searchToggle'),searchPanel=$('#searchPanel'),searchInput=$('#searchInput');
 const closeSearch=()=>{searchPanel.hidden=true;searchToggle.setAttribute('aria-expanded','false');searchInput.value='';$('#searchResults').innerHTML=''};
 searchToggle.setAttribute('aria-expanded','false');searchToggle.onclick=()=>{searchPanel.hidden=!searchPanel.hidden;searchToggle.setAttribute('aria-expanded',String(!searchPanel.hidden));if(!searchPanel.hidden)searchInput.focus()};$('#searchClose').onclick=closeSearch;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!searchPanel.hidden){closeSearch();searchToggle.focus()}});
 searchInput.addEventListener('input',()=>{const q=searchInput.value.trim().toLocaleLowerCase('es');if(q.length<2){$('#searchResults').innerHTML='';return}const hits=places.filter(p=>`${p.name} ${p.local} ${p.period} ${p.story} ${p.art} ${p.tech}`.toLocaleLowerCase('es').includes(q)).slice(0,8);const mealHits=foods.filter(f=>f.join(' ').toLocaleLowerCase('es').includes(q));$('#searchResults').innerHTML=[...hits.map(p=>`<a class="search-result" href="lugares.html#place-${p.id}" data-search-place><b>${p.name}</b><small>${p.local} · ${days[p.day-1].date}</small></a>`),...mealHits.map(f=>`<a class="search-result" href="comida.html" data-search-food><b>${f[1]}</b><small>Comida y bebida</small></a>`)].join('')||'<p class="empty-state">No encontré ese término. Prueba otro nombre o tema.</p>'});
+const euroAmount=$('#euroAmount'),czkRate=$('#czkRate'),czkResult=$('#czkResult');
+if(euroAmount&&czkRate&&czkResult){
+  const formatCZK=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2});
+  const updateCurrency=()=>{
+    const amountText=euroAmount.value.trim(),rateText=czkRate.value.trim();
+    const amount=Number(amountText),rate=Number(rateText);
+    if(!amountText||!rateText||!Number.isFinite(amount)||!Number.isFinite(rate)||amount<0||rate<=0){
+      czkResult.textContent='Introduce valores válidos';
+      return;
+    }
+    czkResult.textContent=`${formatCZK.format(amount*rate)} CZK`;
+  };
+  euroAmount.addEventListener('input',updateCurrency);
+  czkRate.addEventListener('input',updateCurrency);
+  updateCurrency();
+}
 const initial=location.hash.replace('#','');if(['inicio','dias','guia','sabores','practico'].includes(initial))showView(initial);
 const weatherForecast=$('#weatherForecast');
 if(weatherForecast){
