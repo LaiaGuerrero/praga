@@ -528,3 +528,7 @@ body{
   font-weight:750;
 }
 .preview-card-link span{color:var(--rust);font-size:14px;letter-spacing:0}
+.weather-forecast{
+  margin:16px 17px 0;
+  border-radius:18px;
+}
