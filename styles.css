@@ -292,3 +292,31 @@ body{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+.flight-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.86);
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(233,238,232,.58));
+  color:var(--ink);
+  box-shadow:0 12px 30px rgba(24,59,64,.12),inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(255,255,255,.45);
+  backdrop-filter:blur(20px) saturate(170%);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);
+}
+.flight-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(ellipse at 16% 0%,rgba(255,255,255,.96),transparent 46%),linear-gradient(120deg,rgba(255,255,255,.3),transparent 52%,rgba(255,255,255,.18));
+  pointer-events:none;
+}
+.flight-card.return{
+  border-color:rgba(57,115,119,.24);
+  background:linear-gradient(145deg,rgba(57,115,119,.18),rgba(255,254,250,.72));
+}
+.flight-card .eyebrow{color:var(--rust)}
+.flight-card p,.flight-route small{color:#52615e}
+.flight-route b{color:var(--ink)}
+.flight-route>span{font-size:24px;filter:drop-shadow(0 2px 3px rgba(24,59,64,.14))}

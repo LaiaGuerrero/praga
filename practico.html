@@ -1,23 +1,20 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183b40"><meta name="description" content="Vuelos, hotel, transporte y tarifas para el viaje a Praga."><title>Información práctica · Praga</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"></head>
 <body><a class="skip-link" href="#main">Saltar al contenido</a><site-header></site-header>
-<div class="search-panel" id="searchPanel" hidden><label for="searchInput">Busca un lugar, tema o plato</label><div class="search-row"><input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková"><button id="searchClose" class="text-button">Cerrar</button></div><div id="searchResults" class="search-results" aria-live="polite"></div></div>
+<div class="search-panel" id="searchPanel" hidden><div class="search-row"><input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková"><button id="searchClose" class="text-button">Cerrar</button></div><div id="searchResults" class="search-results" aria-live="polite"></div></div>
 <main id="main">
   <div class="page-heading">
-    <span class="eyebrow">VUELOS · HOTEL · TRANSPORTE</span>
     <h1>A mano</h1>
     <p>Datos del viaje y recursos rápidos para moverse por Praga.</p>
   </div>
 
   <div class="flight-card">
-    <span class="eyebrow">IDA · LUNES 21 DIC</span>
-    <div class="flight-route"><div><small>Barcelona</small><b>VY1194</b></div><span aria-hidden="true">✈️</span><div><small>Praga</small><b>10:20 llegada</b></div></div>
-    <p>Vuelo indicado por la viajera. Confirma la hora de salida con la aerolínea.</p>
+    <span class="eyebrow">IDA · Nº Vuelo: VY1194</span>
+    <div class="flight-route"><div><small>Barcelona</small><b>07:50</b></div><span aria-hidden="true">✈️</span><div><small>Praga</small><b>10:20</b></div></div>
   </div>
   <div class="flight-card return">
-    <span class="eyebrow">VUELTA · JUEVES 24 DIC</span>
-    <div class="flight-route"><div><small>Praga</small><b>FR3040</b></div><span aria-hidden="true">✈️</span><div><small>Salida prevista</small><b>14:50</b></div></div>
-    <p>Destino no especificado. Confirma terminal, equipaje y hora recomendada de presentación con Ryanair.</p>
+    <span class="eyebrow">VUELTA · Nº Vuelo: FR3040</span>
+    <div class="flight-route"><div><small>Praga</small><b>14:50</b></div><span aria-hidden="true">✈️</span><div><small>Salida</small><b>17:15</b></div></div>
   </div>
 
   <h2 class="subhead">Hotel</h2>
@@ -26,7 +23,6 @@
     <div>
       <h2>Hotel Prague Star</h2>
       <p>Ve Smečkách 12, 110 00 Praha 1<br><b>Check-in:</b> desde las 14:00. Pregunta si pueden guardar el equipaje antes.</p>
-      <p><b>Contacto:</b> consulta el teléfono o correo en la confirmación de reserva.</p>
       <a class="inline-link" href="https://maps.google.com/?q=Hotel+Prague+Star,+Ve+Smeckach+12,+Prague" target="_blank" rel="noreferrer">Abrir hotel en Google Maps ↗</a>
     </div>
   </div>
@@ -36,16 +32,15 @@
     <div class="currency-card">
       <div class="currency-fields">
         <div class="currency-field">
-          <label for="euroAmount">Importe en euros (€)</label>
+          <label for="euroAmount">Euros (€)</label>
           <input id="euroAmount" type="number" min="0" step="0.01" value="1" inputmode="decimal">
         </div>
         <div class="currency-field">
-          <label for="czkRate">Cambio orientativo (CZK por 1 €)</label>
+          <label for="czkRate">Coronas checas (CZK)</label>
           <input id="czkRate" type="number" min="0.01" step="0.01" value="25" inputmode="decimal">
         </div>
       </div>
       <div class="currency-output"><span>Resultado</span><output id="czkResult" for="euroAmount czkRate" aria-live="polite">25 CZK</output></div>
-      <p class="fine-print">El cambio inicial es orientativo y editable; la cotización y las comisiones de tu banco pueden variar.</p>
     </div>
   </section>
 
@@ -54,27 +49,14 @@
     <p class="section-copy">PID Lítačka es la app oficial de transporte público de Praga. Permite consultar rutas, incidencias y comprar billetes; activa el billete antes de subir.</p>
     <div class="button-row">
       <a class="secondary-button" href="https://apps.apple.com/cz/app/pid-l%C3%ADta%C4%8Dka/id983071129" target="_blank" rel="noreferrer">App Store ↗</a>
-      <a class="secondary-button" href="https://play.google.com/store/apps/details?id=cz.dpp.praguepublictransport" target="_blank" rel="noreferrer">Google Play ↗</a>
       <a class="secondary-button outline" href="https://pid.cz/en/travel-information/pid-mobile-app/" target="_blank" rel="noreferrer">Información oficial ↗</a>
     </div>
     <div class="price-grid">
-      <div><small>30 min · app / papel</small><b>36 / 39 CZK</b><span>≈ 1,44 / 1,56 €</span></div>
-      <div><small>90 min · app / papel</small><b>46 / 50 CZK</b><span>≈ 1,84 / 2,00 €</span></div>
-      <div><small>24 horas · app / papel</small><b>140 / 150 CZK</b><span>≈ 5,60 / 6,00 €</span></div>
-      <div><small>72 horas · app / papel</small><b>340 / 350 CZK</b><span>≈ 13,60 / 14,00 €</span></div>
+      <div><small>30 min</small><b>36 CZK</b><span>≈ 1,44 €</span></div>
+      <div><small>90 min</small><b>46 CZK</b><span>≈ 1,84 €</span></div>
+      <div><small>24 horas</small><b>140 CZK</b><span>≈ 5,60 €</span></div>
+      <div><small>72 horas</small><b>340 CZK</b><span>≈ 13,60 €</span></div>
     </div>
-    <p class="fine-print">La tarifa es por persona. Valida los billetes de papel al empezar el viaje. Comprueba los precios actuales antes de salir.</p>
-  </section>
-
-  <section class="practical-section" aria-labelledby="hoursHeading">
-    <h2 class="subhead" id="hoursHeading">Horarios y festivos · 21–24 de diciembre</h2>
-    <div class="holiday-grid">
-      <article class="holiday-card"><b>Lun 21</b><p>Castillo: horario de invierno, 9:00–16:00. Museo Judío: 9:00–16:30. Mercados principales: 10:00–22:00.</p></article>
-      <article class="holiday-card"><b>Mar 22</b><p>Castillo: 9:00–16:00. Museo Judío: 9:00–16:30. Mercados principales: 10:00–22:00.</p></article>
-      <article class="holiday-card"><b>Mié 23</b><p>Castillo: 9:00–16:00. Museo Judío: 9:00–16:30. Mercados principales: 10:00–22:00.</p></article>
-      <article class="holiday-card special"><b>Jue 24 · Nochebuena</b><p>Castillo: consulta el horario especial. Museo Judío y Sinagoga Vieja-Nueva: 9:00–14:00. Los mercados de Míru y Republiky terminan su temporada. Muchos comercios y servicios cierran antes.</p></article>
-    </div>
-    <p class="fine-print">La Sinagoga Klausen está en obras, con reapertura prevista como máximo en 2028. Comprueba posibles cambios del Castillo y de cada lugar en sus páginas oficiales.</p>
   </section>
 
   <section class="practical-section" aria-labelledby="marketsHeading">
@@ -85,7 +67,7 @@
     </div>
     <div class="market-card">
       <b>Náměstí Míru y Náměstí Republiky</b>
-      <p>Ambos mercados terminan el 24 de diciembre. Míru publica horario de 10:00 a 20:00; consulta el horario del día en los enlaces oficiales.</p>
+      <p>Ambos mercados terminan el 24 de diciembre. De 10:00 a 20:00.</p>
     </div>
     <div class="button-row">
       <a class="secondary-button" href="https://prague.eu/en/christmas-markets" target="_blank" rel="noreferrer">Mercados · Prague City Tourism ↗</a>
@@ -93,49 +75,13 @@
     </div>
   </section>
 
-  <section class="practical-section" aria-labelledby="castleHeading">
-    <h2 class="subhead" id="castleHeading">Entrada al Castillo de Praga</h2>
-    <div class="callout">
-      <b>Entrada GetYourGuide</b>
-      <p>Enlace público a la actividad de entrada oficial. Para abrir tu reserva personal, utiliza el correo de confirmación de GetYourGuide.</p>
-      <a class="inline-link" href="https://www.getyourguide.com/prague-l10/prague-prague-castle-ticket-t406279/" target="_blank" rel="noreferrer">Ver entrada al Castillo ↗</a>
-    </div>
-  </section>
 
-  <section class="practical-section" aria-labelledby="phrasesHeading">
-    <h2 class="subhead" id="phrasesHeading">Palabras útiles en checo</h2>
-    <dl class="phrase-list">
-      <div><dt>Dobrý den</dt><dd>Hola / buenos días (formal)</dd></div>
-      <div><dt>Ahoj</dt><dd>Hola / adiós (informal)</dd></div>
-      <div><dt>Prosím</dt><dd>Por favor / de nada</dd></div>
-      <div><dt>Děkuji</dt><dd>Gracias</dd></div>
-      <div><dt>Promiňte</dt><dd>Disculpe</dd></div>
-      <div><dt>Mluvíte anglicky?</dt><dd>¿Habla inglés?</dd></div>
-      <div><dt>Účet, prosím</dt><dd>La cuenta, por favor</dd></div>
-      <div><dt>Kde je toaleta?</dt><dd>¿Dónde está el baño?</dd></div>
-    </dl>
-  </section>
-
-  <section class="practical-section" aria-labelledby="emergencyHeading">
-    <h2 class="subhead" id="emergencyHeading">Emergencias</h2>
-    <div class="emergency-grid">
-      <div><b>112</b><span>Emergencias generales</span></div>
-      <div><b>155</b><span>Ambulancia</span></div>
-      <div><b>158</b><span>Policía</span></div>
-      <div><b>150</b><span>Bomberos</span></div>
-    </div>
-  </section>
 
   <section class="practical-section" aria-labelledby="linksHeading">
     <h2 class="subhead" id="linksHeading">Enlaces útiles</h2>
     <ul class="source-list">
-      <li><a href="https://www.dpp.cz/en/fares/fare-pricelist" target="_blank" rel="noreferrer">Tarifas DPP ↗</a></li>
-      <li><a href="https://pid.cz/en/travel-information/pid-mobile-app/" target="_blank" rel="noreferrer">App PID Lítačka ↗</a></li>
+        <li><a href="https://www.getyourguide.com/prague-l10/prague-prague-castle-ticket-t406279/" target="_blank" rel="noreferrer">Entrada al Castillo ↗</a></li>
       <li><a href="https://www.prg.aero/en/public-transport-buses" target="_blank" rel="noreferrer">Autobuses del aeropuerto ↗</a></li>
-      <li><a href="https://www.prg.aero/en/unofficial-taxi-services" target="_blank" rel="noreferrer">Taxi y advertencias del aeropuerto ↗</a></li>
-      <li><a href="https://www.hrad.cz/en/prague-castle-for-visitors/opening-hours" target="_blank" rel="noreferrer">Horarios del Castillo ↗</a></li>
-      <li><a href="https://www.jewishmuseum.cz/en/info/visit/opening-hours/" target="_blank" rel="noreferrer">Horarios del Museo Judío ↗</a></li>
-      <li><a href="https://prague.eu/en/christmas-markets" target="_blank" rel="noreferrer">Mercados navideños ↗</a></li>
     </ul>
   </section>
 </main>
