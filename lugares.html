@@ -4,31 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#183b40">
-  <meta name="description" content="Fichas de historia, arte y tecnología de los monumentos de Praga.">
-  <title>Lugares · Praga</title>
+  <meta name="description" content="Batallitas, arte y curiosidades de cada sitio de Praga para ir sabiendo qué miramos.">
+  <title>Sitios · Praga</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main">Al lío (saltar al contenido)</a>
   <site-header></site-header>
   <div class="search-panel" id="searchPanel" hidden>
     <div class="search-row">
-      <input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková">
+      <input id="searchInput" type="search" placeholder="Busca algo: reloj, trdelník, birra...">
       <button id="searchClose" class="text-button">Cerrar</button>
     </div>
     <div id="searchResults" class="search-results" aria-live="polite"></div>
   </div>
   <main id="main">
     <div class="page-heading">
-      <h1>Lugares</h1>
-      <p>Abre cada ficha para leer la historia, la mirada artística y el detalle técnico.</p>
+      <h1>Sitios clave</h1>
+      <p>Abre cada tarjeta para cotillear la historia, el rollo artístico y en qué fijarnos.</p>
     </div>
     <div class="map-card">
       <img src="assets/mapa.jpg" alt="Mapa ilustrado de Praga y sus barrios">
     </div>
-    <div class="filter-chips" id="guideFilters" aria-label="Filtrar lugares"></div>
+    <div class="filter-chips" id="guideFilters" aria-label="Filtrar sitios"></div>
     <div id="placeList" class="place-list"></div>
   </main>
   <site-nav></site-nav>

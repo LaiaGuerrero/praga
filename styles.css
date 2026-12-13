@@ -297,6 +297,32 @@ body{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+.place-card{margin-bottom:15px}
+.place-card summary{padding:16px 15px}
+.place-body>p{margin-bottom:13px}
+.place-body>p:first-of-type{margin-bottom:20px}
+.place-body .lens{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:6px 0;
+  padding:12px;
+}
+.place-body .lens p{margin:0}
+.lens-icon{flex:none;font-size:20px;line-height:1.35}
+.lens.look{background:linear-gradient(135deg,rgba(218,232,237,.94),rgba(255,254,250,.72))}
+.place-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
 .flight-card{
   position:relative;
   isolation:isolate;

@@ -1,120 +1,155 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183b40"><meta name="description" content="Vuelos, hotel, transporte y tarifas para el viaje a Praga."><title>Información práctica · Praga</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"></head>
-<body><a class="skip-link" href="#main">Saltar al contenido</a><site-header></site-header>
-<div class="search-panel" id="searchPanel" hidden><div class="search-row"><input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková"><button id="searchClose" class="text-button">Cerrar</button></div><div id="searchResults" class="search-results" aria-live="polite"></div></div>
-<main id="main">
-  <div class="page-heading">
-    <h1>A mano</h1>
-    <p>Datos del viaje y recursos rápidos para moverse por Praga.</p>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183b40">
+  <meta name="description" content="Vuelos, hotel, transporte, billetes y mercadillos para tenerlo todo a mano en Praga.">
+  <title>Lo práctico · Praga</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Al lío (saltar al contenido)</a>
+  <site-header></site-header>
+
+  <div class="search-panel" id="searchPanel" hidden>
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Busca algo: reloj, trdelník, birra...">
+      <button id="searchClose" class="text-button">Cerrar</button>
+    </div>
+    <div id="searchResults" class="search-results" aria-live="polite"></div>
   </div>
 
-  <section class="practical-section" aria-labelledby="flightHeading">
-    <h2 class="subhead" id="flightHeading">Vuelos</h2>
-    <figure class="practical-image" data-image-placeholder>
-      <div class="practical-image-placeholder"><b>Añade una imagen</b><small>assets/practico/vuelos.jpg</small></div>
-      <img class="practical-photo" src="assets/practico/vuelos.jpg" alt="Imagen de los vuelos del viaje" loading="lazy" decoding="async">
-    </figure>
-    <div class="flight-card">
-      <span class="eyebrow">IDA | Nº Vuelo: VY1194</span>
-      <div class="flight-route"><div><small>Josep Tarradellas Barcelona-El Prat</small><b>07:50</b><small class="flight-terminal">Terminal 1</small></div><span aria-hidden="true">✈️</span><div><small>Václav Havel Aeroport Praga</small><b>10:20</b><small class="flight-terminal">Terminal 2</small></div></div>
+  <main id="main">
+    <div class="page-heading">
+      <h1>Todo a mano</h1>
+      <p>Horarios de vuelo, dónde dormimos, billetes y cosas prácticas para no ir a ciegas.</p>
     </div>
-    <div class="flight-card return">
-      <span class="eyebrow">VUELTA | Nº Vuelo: FR3040</span>
-      <div class="flight-route"><div><small>Václav Havel Aeroport Praga</small><b>14:50</b><small class="flight-terminal">Terminal 2</small></div><span aria-hidden="true">✈️</span><div><small>Josep Tarradellas Barcelona-El Prat</small><b>17:15</b><small class="flight-terminal">Terminal 1</small></div></div>
-    </div>
-  </section>
 
-  <section class="practical-section" aria-labelledby="hotelHeading">
-    <h2 class="subhead" id="hotelHeading">Hotel</h2>
-    <figure class="practical-image" data-image-placeholder>
-      <div class="practical-image-placeholder"><b>Añade una imagen</b><small>assets/practico/hotel.jpg</small></div>
-      <img class="practical-photo" src="assets/practico/hotel.jpg" alt="Imagen del hotel" loading="lazy" decoding="async">
-    </figure>
-    <div class="info-card">
-      <span class="card-icon" aria-hidden="true">🏨</span>
-      <div>
-        <h2>Hotel Prague Star</h2>
-        <p>Ve Smečkách 12, 110 00 Praha 1<br><b>Check-in:</b> desde las 14:00. Pregunta si pueden guardar el equipaje antes.</p>
-        <a class="inline-link" href="https://maps.google.com/?q=Hotel+Prague+Star,+Ve+Smeckach+12,+Prague" target="_blank" rel="noreferrer">Abrir hotel en Google Maps ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="practical-section" aria-labelledby="currencyHeading">
-    <h2 class="subhead" id="currencyHeading">Conversor de moneda</h2>
-    <figure class="practical-image" data-image-placeholder>
-      <div class="practical-image-placeholder"><small>assets/practico/cambio.jpg</small></div>
-      <img class="practical-photo" src="assets/practico/cambio.jpg" alt="Imagen para la sección de cambio de moneda" loading="lazy" decoding="async">
-    </figure>
-    <div class="currency-card">
-      <div class="currency-modes" role="group" aria-label="Dirección de conversión">
-        <button class="currency-mode-button active" id="czkToEur" type="button" aria-pressed="true" aria-label="Convertir coronas checas a euros">CZK → €</button>
-        <button class="currency-mode-button" id="eurToCzk" type="button" aria-pressed="false" aria-label="Convertir euros a coronas checas">€ → CZK</button>
-      </div>
-      <div class="currency-fields">
-        <div class="currency-field">
-          <label for="currencyAmount" id="currencyAmountLabel">Importe en CZK</label>
-          <input id="currencyAmount" type="number" min="0" step="0.01" value="1" inputmode="decimal">
-        </div>
-        <div class="currency-field">
-          <label for="czkRate" id="currencyRateLabel">Cambio aprox (EUR por 1 CZK)</label>
-          <input id="czkRate" type="number" min="0.001" step="0.001" value="0.041" readonly aria-readonly="true">
+    <section class="practical-section" aria-labelledby="flightHeading">
+      <h2 class="subhead" id="flightHeading">Vuelos</h2>
+      <figure class="practical-image" data-image-placeholder>
+        <div class="practical-image-placeholder"><b>Falta imagen</b><small>assets/practico/vuelos.jpg</small></div>
+        <img class="practical-photo" src="assets/practico/vuelos.jpg" alt="Foto de los vuelos del viaje" loading="lazy" decoding="async">
+      </figure>
+      <div class="flight-card">
+        <span class="eyebrow">IDA · Vuelo VY1194</span>
+        <div class="flight-route">
+          <div><small>Barcelona-El Prat</small><b>07:50</b><small class="flight-terminal">Terminal 1</small></div>
+          <span aria-hidden="true">✈️</span>
+          <div><small>Praga Václav Havel</small><b>10:20</b><small class="flight-terminal">Terminal 2</small></div>
         </div>
       </div>
-      <div class="currency-output"><span id="currencyResultLabel">Resultado en euros</span><output id="currencyResult" for="currencyAmount czkRate" aria-live="polite">0,041 €</output></div>
-    </div>
-  </section>
+      <div class="flight-card return">
+        <span class="eyebrow">VUELTA · Vuelo FR3040</span>
+        <div class="flight-route">
+          <div><small>Praga Václav Havel</small><b>14:50</b><small class="flight-terminal">Terminal 2</small></div>
+          <span aria-hidden="true">✈️</span>
+          <div><small>Barcelona-El Prat</small><b>17:15</b><small class="flight-terminal">Terminal 1</small></div>
+        </div>
+      </div>
+    </section>
 
-  <section class="practical-section" aria-labelledby="transportHeading">
-    <h2 class="subhead" id="transportHeading">Transporte público</h2>
-    <figure class="practical-image" data-image-placeholder>
-      <div class="practical-image-placeholder"><b>Añade una imagen</b><small>assets/practico/transporte-publico.jpg</small></div>
-      <img class="practical-photo" src="assets/practico/transporte-publico.jpg" alt="Imagen del transporte público de Praga" loading="lazy" decoding="async">
-    </figure>
-    <p class="section-copy">PID Lítačka es la app oficial de transporte público de Praga. Permite consultar rutas, incidencias y comprar billetes; activa el billete antes de subir.</p>
-    <div class="button-row">
-      <a class="secondary-button" href="https://apps.apple.com/cz/app/pid-l%C3%ADta%C4%8Dka/id983071129" target="_blank" rel="noreferrer">App Store ↗</a>
-      <a class="secondary-button outline" href="https://pid.cz/en/travel-information/pid-mobile-app/" target="_blank" rel="noreferrer">Información oficial ↗</a>
-    </div>
-    <div class="price-grid">
-      <div><small>30 min</small><b>36 CZK</b><span>≈ 1,48 €</span></div>
-      <div><small>90 min</small><b>46 CZK</b><span>≈ 1,89 €</span></div>
-      <div><small>24 horas</small><b>140 CZK</b><span>≈ 5,74 €</span></div>
-      <div><small>72 horas</small><b>340 CZK</b><span>≈ 13,93 €</span></div>
-    </div>
-  </section>
+    <section class="practical-section" aria-labelledby="hotelHeading">
+      <h2 class="subhead" id="hotelHeading">Dónde dormimos</h2>
+      <figure class="practical-image" data-image-placeholder>
+        <div class="practical-image-placeholder"><b>Falta imagen</b><small>assets/practico/hotel.jpg</small></div>
+        <img class="practical-photo" src="assets/practico/hotel.jpg" alt="Foto del hotel" loading="lazy" decoding="async">
+      </figure>
+      <div class="info-card">
+        <span class="card-icon" aria-hidden="true">🏨</span>
+        <div>
+          <h2>Hotel Prague Star</h2>
+          <p>Ve Smečkách 12, 110 00 Praha 1<br><b>Check-in:</b> desde las 14:00. Preguntamos si nos guardan las maletas antes.</p>
+          <a class="inline-link" href="https://maps.google.com/?q=Hotel+Prague+Star,+Ve+Smeckach+12,+Prague" target="_blank" rel="noreferrer">Ver hotel en Maps ↗</a>
+        </div>
+      </div>
+    </section>
 
-  <section class="practical-section" aria-labelledby="marketsHeading">
-    <h2 class="subhead" id="marketsHeading">Mercados navideños</h2>
-    <figure class="practical-image" data-image-placeholder>
-      <div class="practical-image-placeholder"><b>Añade una imagen</b><small>assets/practico/mercados-navidenos.jpg</small></div>
-      <img class="practical-photo" src="assets/practico/mercados-navidenos.jpg" alt="Imagen de los mercados navideños de Praga" loading="lazy" decoding="async">
-    </figure>
-    <div class="market-card">
-      <b>Plaza de la Ciudad Vieja y Plaza de Wenceslao</b>
-      <p>Todos los días de 10:00 a 22:00.</p>
-    </div>
-    <div class="market-card">
-      <b>Náměstí Míru y Náměstí Republiky</b>
-      <p>De 10:00 a 20:00.</p>
-    </div>
-    <div class="button-row">
-      <a class="secondary-button" href="https://prague.eu/en/christmas-markets" target="_blank" rel="noreferrer">Mercados · Prague City Tourism ↗</a>
-      <a class="secondary-button outline" href="https://trhypraha.cz/en/markets/list-of-markets/christmas-markets-2026" target="_blank" rel="noreferrer">Horarios del organizador ↗</a>
-    </div>
-  </section>
+    <section class="practical-section" aria-labelledby="currencyHeading">
+      <h2 class="subhead" id="currencyHeading">Calcular coronas y euros</h2>
+      <figure class="practical-image" data-image-placeholder>
+        <div class="practical-image-placeholder"><small>assets/practico/cambio.jpg</small></div>
+        <img class="practical-photo" src="assets/practico/cambio.jpg" alt="Foto para el cambio de moneda" loading="lazy" decoding="async">
+      </figure>
+      <div class="currency-card">
+        <div class="currency-modes" role="group" aria-label="Dirección de conversión">
+          <button class="currency-mode-button active" id="czkToEur" type="button" aria-pressed="true" aria-label="Convertir coronas checas a euros">CZK → €</button>
+          <button class="currency-mode-button" id="eurToCzk" type="button" aria-pressed="false" aria-label="Convertir euros a coronas checas">€ → CZK</button>
+        </div>
+        <div class="currency-fields">
+          <div class="currency-field">
+            <label for="currencyAmount" id="currencyAmountLabel">¿Cuántas coronas (CZK)?</label>
+            <input id="currencyAmount" type="number" min="0" step="0.01" value="1" inputmode="decimal">
+          </div>
+          <div class="currency-field">
+            <label for="czkRate" id="currencyRateLabel">Cambio a ojo (€ por 1 CZK)</label>
+            <input id="czkRate" type="number" min="0.001" step="0.001" value="0.041" readonly aria-readonly="true">
+          </div>
+        </div>
+        <div class="currency-output">
+          <span id="currencyResultLabel">Te sale en euros:</span>
+          <output id="currencyResult" for="currencyAmount czkRate" aria-live="polite">0,041 €</output>
+        </div>
+      </div>
+    </section>
 
+    <section class="practical-section" aria-labelledby="transportHeading">
+      <h2 class="subhead" id="transportHeading">Metro, tranvía y trolebús</h2>
+      <figure class="practical-image" data-image-placeholder>
+        <div class="practical-image-placeholder"><b>Falta imagen</b><small>assets/practico/transporte-publico.jpg</small></div>
+        <img class="practical-photo" src="assets/practico/transporte-publico.jpg" alt="Foto del transporte público de Praga" loading="lazy" decoding="async">
+      </figure>
+      <p class="section-copy">Con la app oficial PID Lítačka se miran rutas y se compran billetes. Acordaos de validar o activar el billete antes de subir para no llevarnos sustos.</p>
+      <div class="button-row">
+        <a class="secondary-button" href="https://apps.apple.com/cz/app/pid-l%C3%ADta%C4%8Dka/id983071129" target="_blank" rel="noreferrer">App Store ↗</a>
+        <a class="secondary-button outline" href="https://pid.cz/en/travel-information/pid-mobile-app/" target="_blank" rel="noreferrer">Web oficial de PID ↗</a>
+      </div>
+      <div class="price-grid">
+        <div><small>30 min</small><b>36 CZK</b><span>≈ 1,48 €</span></div>
+        <div><small>90 min</small><b>46 CZK</b><span>≈ 1,89 €</span></div>
+        <div><small>24 horas</small><b>140 CZK</b><span>≈ 5,74 €</span></div>
+        <div><small>72 horas</small><b>340 CZK</b><span>≈ 13,93 €</span></div>
+      </div>
+    </section>
 
+    <section class="practical-section" aria-labelledby="marketsHeading">
+      <h2 class="subhead" id="marketsHeading">Mercadillos navideños</h2>
+      <figure class="practical-image" data-image-placeholder>
+        <div class="practical-image-placeholder"><b>Falta imagen</b><small>assets/practico/mercados-navidenos.jpg</small></div>
+        <img class="practical-photo" src="assets/practico/mercados-navidenos.jpg" alt="Foto de los mercadillos navideños de Praga" loading="lazy" decoding="async">
+      </figure>
+      <div class="market-card">
+        <b>Plaza de la Ciudad Vieja y Plaza de Wenceslao</b>
+        <p>Todos los días de 10:00 a 22:00 (planazo de tarde con luces y vino caliente).</p>
+      </div>
+      <div class="market-card">
+        <b>Náměstí Míru y Náměstí Republiky</b>
+        <p>De 10:00 a 20:00.</p>
+      </div>
+      <div class="button-row">
+        <a class="secondary-button" href="https://prague.eu/en/christmas-markets" target="_blank" rel="noreferrer">Mercadillos · Web oficial ↗</a>
+        <a class="secondary-button outline" href="https://trhypraha.cz/en/markets/list-of-markets/christmas-markets-2026" target="_blank" rel="noreferrer">Horarios del organizador ↗</a>
+      </div>
+    </section>
 
-  <section class="practical-section" aria-labelledby="castleTicketHeading">
-    <h2 class="subhead" id="castleTicketHeading">Entrada al Castillo de Praga</h2>
-    <figure class="practical-image" data-image-placeholder>
-      <div class="practical-image-placeholder"><b>Añade una imagen</b><small>assets/practico/entrada-castillo.jpg</small></div>
-      <img class="practical-photo" src="assets/practico/entrada-castillo.jpg" alt="Imagen de la entrada al Castillo de Praga" loading="lazy" decoding="async">
-    </figure>
-    <div class="button-row">
-      <a class="secondary-button" href="https://www.getyourguide.com/booking/O88EDEJPGJXWGIO0UHCXO6RAQA7M3LEM" target="_blank" rel="noreferrer">Entrada al Castillo de Praga · GetYourGuide ↗</a>
-    </div>
-  </section>
-</main>
-<site-nav></site-nav><script src="site-header.js"></script><script src="site-nav.js"></script><script src="app.js"></script></body></html>
+    <section class="practical-section" aria-labelledby="castleTicketHeading">
+      <h2 class="subhead" id="castleTicketHeading">Entrada del Castillo</h2>
+      <figure class="practical-image" data-image-placeholder>
+        <div class="practical-image-placeholder"><b>Falta imagen</b><small>assets/practico/entrada-castillo.jpg</small></div>
+        <img class="practical-photo" src="assets/practico/entrada-castillo.jpg" alt="Foto de la entrada al Castillo de Praga" loading="lazy" decoding="async">
+      </figure>
+      <div class="button-row">
+        <a class="secondary-button" href="https://www.getyourguide.com/booking/O88EDEJPGJXWGIO0UHCXO6RAQA7M3LEM" target="_blank" rel="noreferrer">Entrada al Castillo · GetYourGuide ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <site-nav></site-nav>
+  <script src="site-header.js"></script>
+  <script src="site-nav.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -2,28 +2,46 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#183b40"><meta name="description" content="Guía móvil de Praga con itinerario, 
-  historia, arte, tecnología, comida y transporte.">
-  <title>Praga · Guía de viaje</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" 
+  <meta name="theme-color" content="#183b40"><meta name="description" content="Nuestra guía de supervivencia para Praga: ruta, curiosidades, comida y cómo no perdernos.">
+  <title>Praga · Nuestro viaje</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" 
   href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main">Al lío (saltar al contenido)</a>
   <site-header></site-header>
 
   <div class="search-panel" id="searchPanel" hidden>
-    <div class="search-row"><input id="searchInput" type="search" placeholder="Ej. reloj, sinagoga, svíčková">
-      <button id="searchClose" class="text-button">Cerrar</button></div><div id="searchResults" class="search-results" 
+    <div class="search-row"><input id="searchInput" type="search" placeholder="Busca algo: reloj, trdelník, birra...">
+      <button id="searchClose" class="text-button">Cerrar</button></div><div id="searchResults" 
+      class="search-results" 
       aria-live="polite">
     </div>
   </div>
 
   <main id="main">
-    <section class="hero"><img src="assets/praga.jpg" alt="Ilustración de tejados, torres y puente de Praga"><div class="hero-copy"><h1>Navidad en Praga</h1><p>Una guía para caminar la historia, mirar el arte y descubrir cómo funciona la ciudad.</p><a class="primary-button" href="itinerario.html">Abrir itinerario <span>↗</span></a></div></section>
-    <div class="quick-facts weather-forecast" id="weatherForecast" aria-label="Previsión meteorológica de Praga" aria-live="polite"><p class="weather-loading">Cargando previsión de Praga…</p></div>
-    <section class="content-block"><div class="section-heading"><div><h2>Praga en breve</h2></div></div><p class="lead">Del 21 al 24 de diciembre, Praga combina su arquitectura histórica con los mercados navideños de la Plaza de la Ciudad Vieja y la Plaza de Wenceslao.</p></section>
+    <section class="hero"><img src="assets/praga.jpg" alt="Ilustración de tejados, torres y puente de Praga">
+      <div class="hero-copy"><h1>Praga en Navidad</h1>
+        <p>Nuestra chuleta para patear la ciudad, flipar con el arte, comer bien y no morir de frío.</p>
+        <a class="primary-button" href="itinerario.html">Ver el planazo <span>↗</span></a>
+      </div>
+    </section>
+
+    <div class="quick-facts weather-forecast" id="weatherForecast" aria-label="¿Cuánto frío hace en Praga?" 
+        aria-live="polite">
+        <p class="weather-loading">Mirando si nos congelamos o qué…</p>
+    </div>
+
+    <section class="content-block">
+      <div class="section-heading">
+        <div>
+          <h2>¿De qué va esto?</h2>
+        </div>
+      </div>
+      <p class="lead">Del 21 al 24 de diciembre nos vamos a patear calles medievales, colarnos en mercadillos navideños y entrar en calor a base de mimos y comida caliente.</p>
+    </section>
+
     <section class="content-block agenda-block">
-      <div class="section-heading"><div><h2>Agenda</h2></div></div>
+      <div class="section-heading"><div><h2>El planning día a día</h2></div></div>
       <div id="dayPreview" class="preview-grid"></div>
     </section>
   </main>

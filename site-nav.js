@@ -1,10 +1,10 @@
 const siteNavTemplate = document.createElement('template');
 siteNavTemplate.innerHTML = `
-  <nav class="bottom-nav" aria-label="Navegación principal">
-    <a class="nav-item" data-page="inicio" href="index.html"><span aria-hidden="true">🏠</span><small>Inicio</small></a>
-    <a class="nav-item" data-page="itinerario" href="itinerario.html"><span aria-hidden="true">📅</span><small>Agenda</small></a>
-    <a class="nav-item" data-page="lugares" href="lugares.html"><span aria-hidden="true">📍</span><small>Lugares</small></a>
-    <a class="nav-item" data-page="comida" href="comida.html"><span aria-hidden="true">🍲</span><small>Comida</small></a>
+  <nav class="bottom-nav" aria-label="Menú principal">
+    <a class="nav-item" data-page="inicio" href="index.html"><span aria-hidden="true">🏠</span><small>Portada</small></a>
+    <a class="nav-item" data-page="itinerario" href="itinerario.html"><span aria-hidden="true">📅</span><small>El plan</small></a>
+    <a class="nav-item" data-page="lugares" href="lugares.html"><span aria-hidden="true">📍</span><small>Sitios</small></a>
+    <a class="nav-item" data-page="comida" href="comida.html"><span aria-hidden="true">🍲</span><small>Comer</small></a>
     <a class="nav-item" data-page="practico" href="practico.html"><span aria-hidden="true">⚡</span><small>A mano</small></a>
   </nav>
 `;
