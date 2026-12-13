@@ -7,7 +7,8 @@
 .nav-item{text-decoration:none}
 .nav-item span{display:grid;place-items:center;min-width:36px;height:29px;padding:0 10px;border-radius:999px;background:transparent}
 .nav-item.active span{background:#e8c77f;color:var(--ink)}
-.stop:before{left:-21px}
+.stop:before{left:-22px}
+.stop.timeline-map:before{left:-21px}
 .weather-forecast{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:12px 4px}
 .weather-forecast .weather-day{min-width:0;padding:0 2px;text-align:center;border-right:1px solid var(--line)}
 .weather-forecast .weather-day:last-child{border-right:0}
@@ -554,7 +555,49 @@ body{
   font-weight:750;
 }
 .preview-card-link span{color:var(--rust);font-size:14px;letter-spacing:0}
-.weather-forecast{
-  margin:16px 17px 0;
-  border-radius:18px;
+.weather-block .weather-forecast{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  margin:0;
+  padding:14px 8px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--white);
+  box-shadow:var(--shadow);
+}
+.weather-block .weather-day{
+  min-width:0;
+  padding:0 2px;
+  text-align:center;
+  border-right:1px solid var(--line);
+}
+.weather-block .weather-day:last-child{border-right:0}
+.day-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  overflow:visible;
+}
+.day-tab{
+  width:100%;
+  min-width:0;
+  min-height:72px;
+  padding:11px 4px;
+  border-radius:14px;
+  line-height:1.3;
+}
+.day-tab-label{font-size:16px;font-weight:800;line-height:1.15}
+.day-tab small{display:block;font-size:11px;font-weight:600;opacity:.82}
+.day-tab[data-day="1"].active{background:#80652e;border-color:#80652e;color:var(--white)}
+.day-tab[data-day="2"].active{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.day-tab[data-day="3"].active{background:var(--rust);border-color:var(--rust);color:var(--white)}
+.day-tab[data-day="4"].active{background:#59645f;border-color:#59645f;color:var(--white)}
+.day-intro[data-day="1"]{--day-tint:128,101,46}
+.day-intro[data-day="2"]{--day-tint:57,115,119}
+.day-intro[data-day="3"]{--day-tint:166,78,54}
+.day-intro[data-day="4"]{--day-tint:89,100,95}
+.day-intro[data-day]{background:linear-gradient(135deg,rgba(var(--day-tint),.14),rgba(255,254,250,.74))}
+.timeline-group-label{margin:18px 0 8px;color:var(--teal);font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+@media(max-width:699px){
+  .home-page .topbar{margin-bottom:-68px}
 }

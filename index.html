@@ -6,7 +6,7 @@
   <title>Praga · Nuestro viaje</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" 
   href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main">Al lío (saltar al contenido)</a>
   <site-header></site-header>
 
@@ -21,15 +21,10 @@
   <main id="main">
     <section class="hero"><img src="assets/praga.jpg" alt="Ilustración de tejados, torres y puente de Praga">
       <div class="hero-copy"><h1>Praga en Navidad</h1>
-        <p>Nuestra chuleta para patear la ciudad, flipar con el arte, comer bien y no morir de frío.</p>
+        <p>Nuestra chuleta para patear la ciudad y disfrutar de la magia navideña.</p>
         <a class="primary-button" href="itinerario.html">Ver el planazo <span>↗</span></a>
       </div>
     </section>
-
-    <div class="quick-facts weather-forecast" id="weatherForecast" aria-label="¿Cuánto frío hace en Praga?" 
-        aria-live="polite">
-        <p class="weather-loading">Mirando si nos congelamos o qué…</p>
-    </div>
 
     <section class="content-block">
       <div class="section-heading">
@@ -38,6 +33,18 @@
         </div>
       </div>
       <p class="lead">Del 21 al 24 de diciembre nos vamos a patear calles medievales, colarnos en mercadillos navideños y entrar en calor a base de mimos y comida caliente.</p>
+    </section>
+
+    <section class="content-block weather-block" aria-labelledby="weatherHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="weatherHeading">El tiempo en Praga</h2>
+        </div>
+      </div>
+      <div class="quick-facts weather-forecast" id="weatherForecast" aria-label="Previsión del tiempo"
+          aria-live="polite">
+          <p class="weather-loading">Mirando si nos congelamos o qué…</p>
+      </div>
     </section>
 
     <section class="content-block agenda-block">
