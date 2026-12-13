@@ -180,7 +180,7 @@ function initialiseImagePlaceholders(root){
 function renderFoods(){
   const list=$('#foodList');
   if(!list)return;
-  list.innerHTML=foods.map(([icon,name,desc,imageId])=>`<details class="food-card"><summary><span class="food-icon" aria-hidden="true">${icon}</span><span class="food-summary-copy"><h2>${name}</h2><p>${desc}</p></span></summary><div class="food-details"><div class="food-image" data-image-placeholder><div class="food-image-placeholder" aria-hidden="true">Falta la foto · ${imageId}.jpg</div><img class="food-photo" src="assets/foods/${imageId}.jpg" alt="Foto de ${escapeHTML(name)}" loading="lazy" decoding="async"></div></div></details>`).join('');
+  list.innerHTML=foods.map(([icon,name,desc,imageId])=>`<details class="food-card"><summary><span class="food-icon" aria-hidden="true">${icon}</span><span class="food-summary-copy"><h2>${name}</h2><p>${desc}</p></span></summary><div class="food-details"><div class="food-image"><img class="food-photo" src="assets/foods/${imageId}.jpg" alt="Foto de ${escapeHTML(name)}" loading="eager" decoding="async"></div></div></details>`).join('');
 }
 renderPreview();renderDays();renderPlaces();renderFoods();initialiseImagePlaceholders(document);
 const searchToggle=$('#searchToggle'),searchPanel=$('#searchPanel'),searchInput=$('#searchInput');

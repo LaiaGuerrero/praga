@@ -268,7 +268,7 @@ body{
   color:var(--muted);
   cursor:default;
 }
-.currency-output,.lens,.food-image-placeholder,.mini-note{
+.currency-output,.lens,.mini-note{
   border:1px solid rgba(255,255,255,.76);
   background:linear-gradient(135deg,rgba(233,238,232,.88),rgba(255,254,250,.68));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.78);
@@ -601,3 +601,13 @@ body{
 @media(max-width:699px){
   .home-page .topbar{margin-bottom:-68px}
 }
+.food-photo{position:static;display:block;width:100%;height:auto;max-height:360px;object-fit:cover;opacity:1}
+.practical-section{margin:0 17px 10px;padding:0;border:1px solid var(--glass-border);border-radius:15px;background:var(--glass-surface);overflow:hidden;box-shadow:var(--glass-shadow)}
+.page-heading+.practical-section{margin-top:0}
+.practical-section:last-child{padding-bottom:0}
+.practical-section .practical-section-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;list-style:none;cursor:pointer}
+.practical-section .practical-section-summary::-webkit-details-marker{display:none}
+.practical-section .practical-section-summary:after{content:"+";color:var(--rust);font-size:21px;line-height:1}
+.practical-section[open] .practical-section-summary:after{content:"−"}
+.practical-section .subhead{margin:0;font-size:20px;line-height:1.25}
+.practical-section-content{padding:0 0 8px}
